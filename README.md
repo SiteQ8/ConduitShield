@@ -47,6 +47,12 @@ ConduitShield is **built for OT from the ground up**:
 
 ---
 
+## Demo data
+
+The live dashboard and the screenshots below show hardcoded sample results that only show how the tool works. Every organisation and domain in them is fictional, and vendor names only describe the kind of device.
+
+---
+
 ## Screenshots
 
 ### Login Screen
