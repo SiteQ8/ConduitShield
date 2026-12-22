@@ -1,263 +1,127 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="ConduitShield">
+  </picture>
+</p>
+<!-- /logo -->
 
-<img src="docs/screenshots/banner.svg" width="100%" alt="ConduitShield"/>
+# ConduitShield
 
-<br>
+A model of a security console for an industrial network: nine views of an invented plant, built on the zones and conduits of IEC 62443. Use it to study how such a console should read, to teach with, or to show a supplier what you expect from one.
 
-[![Live](https://img.shields.io/badge/Live-Dashboard-D97706?style=flat-square)](https://siteq8.github.io/ConduitShield)
-[![License](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](LICENSE)
-[![Standards](https://img.shields.io/badge/IEC_62443-Aligned-D97706?style=flat-square)]()
-[![NIST](https://img.shields.io/badge/NIST_800--82-Aligned-D97706?style=flat-square)]()
-[![ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-ICS-D97706?style=flat-square)]()
-[![Dashboards](https://img.shields.io/badge/Modules-9-D97706?style=flat-square)]()
+[![The overview: the plant drawn from level 5 down to level 0, with the conduits between its zones, the alerts of the day and the usual pattern of traffic](docs/screenshots/overview.webp)](https://siteq8.github.io/ConduitShield/)
 
-### Passive-first cybersecurity for OT, ICS, and IIoT
+Nothing here is connected to a plant. There is no collector and no database behind the page, and every figure on it is a sample.
 
-**One platform. Three modes. Full OT lifecycle security.**
+## Open it
 
-[Live Dashboard](https://siteq8.github.io/ConduitShield) · [Features](#features) · [Architecture](#architecture) · [Standards](#standards-alignment) · [Quick Start](#quick-start)
-
-</div>
-
----
-
-## Why ConduitShield
-
-APIs are the #1 attack vector in IT. In OT, the attack surface is the **protocol layer**, Modbus writes, S7comm uploads, DNP3 commands, where a single unauthorized change can halt a plant or endanger safety.
-
-Most cybersecurity tools are built for IT and retrofitted for OT. They actively scan, ignore zones and conduits, treat the plant like a flat LAN, and have no awareness of operational safety.
-
-ConduitShield is **built for OT from the ground up**:
-
-- **Passive-first**: SPAN/TAP visibility, no active scanning unless explicitly approved during a maintenance window
-- **Zones & conduits native**: ISA/IEC 62443 segmentation is a first-class concept, not a report add-on
-- **Safety-aware**: response automation never disrupts operations without explicit policy gates
-- **OT protocol parsing**: Modbus, DNP3, S7comm, EtherNet/IP, OPC UA, BACnet, IEC 104, MQTT, CoAP
-- **Three operational modes**: Discover, Defend, Respond, matching how OT security programs mature
-
----
-
-## Dashboard Access
-
-| Credential | Username | Password |
-|-----------|----------|----------|
-| **Admin** | `admin` | `OT@Secure2025` |
-
-**Live:** [https://siteq8.github.io/ConduitShield](https://siteq8.github.io/ConduitShield)
-
----
-
-## Demo data
-
-The live dashboard and the screenshots below show hardcoded sample results that only show how the tool works. Every organisation and domain in them is fictional, and vendor names only describe the kind of device.
-
----
-
-## Screenshots
-
-### Login Screen
-
-<img src="docs/screenshots/login.svg" width="100%" alt="ConduitShield: Login"/>
-
-> Demo credentials with click-to-fill. Certificate-backed device trust. Three operational modes: Discover, Defend, Respond.
-
-### Security Overview: Purdue Model, Alerts, Baselines
-
-<img src="docs/screenshots/overview.svg" width="100%" alt="ConduitShield: Overview"/>
-
-> Real-time security posture across 7 Purdue zones (L0-L5 + DMZ). Communication baselines detect unauthorized protocols, rogue devices, and polling anomalies. 2,461 monitored assets with 12 zones and 34 conduits.
-
-### Incident Response: OT Playbooks, Evidence Locker, Contact Tree
-
-<img src="docs/screenshots/incident.svg" width="100%" alt="ConduitShield: Incident Response"/>
-
-> Safety-aware 6-step playbook for unauthorized PLC writes with explicit safety gates. Evidence locker with chain of custody (PCAPs, logs, PLC state, timelines). Contact tree with SLA times for operations, CISO, vendors, integrators, legal, and external IR.
-
----
-
-## Features
-
-### Three Modes
-
-| Mode | Purpose |
-|------|---------|
-| **Discover** | Asset inventory, topology mapping, zone/conduit definition, protocol baselining |
-| **Defend** | Access control, segmentation enforcement, vulnerability management, IoT lifecycle |
-| **Respond** | Detection engineering, incident cases, OT playbooks, evidence preservation |
-
-### Platform Modules
-
-| Module | Key Capabilities |
-|--------|-----------------|
-| **Overview** | Security posture: 2,461 assets, Purdue L0-L5 zone health with conduit counts, real-time alerts, communication baselines (normal protocol detection, rogue device, unauthorized protocol, polling anomaly) |
-| **Asset Intelligence** | Passive discovery (SPAN/TAP): vendor, model, serial, firmware, OS, protocol, zone, IP/MAC, owner, criticality. Auto-built topology with protocol map (Modbus, S7comm, OPC UA, EtherNet/IP, DNP3, MQTT). End-of-life tracking with compensating controls |
-| **Access & Identity** | JIT remote access with MFA, approval chains, session recording, one-click disconnect. Certificate-backed device trust. RBAC/ABAC role matrix (Operator, Engineer, Vendor, SOC, Admin). SSO/federation (SAML, OAuth2, AD). Default credential detection and forced replacement |
-| **Vulnerability & Patch** | ICS-CERT advisory correlation (6 real CVEs). OT patch workflow (assess → test offline → schedule outage → deploy → verify → rollback). SBOM ingest with component-to-asset mapping. Config drift detection with golden image comparison. Compensating control tracking |
-| **IoT Lifecycle** | Secure onboarding (4-gate: credentials, certificate, config, access controls). Firmware update validation (signature + SHA-256 checksum + rollback). Device state awareness (healthy/degraded/compromised). Key and certificate lifecycle. Logical access controls on interfaces, ports, APIs |
-| **Detection & Analytics** | 47 MITRE ATT&CK for ICS techniques. Process-aware anomaly detection: unexpected writes, unauthorized mode changes, unusual polling, scan storms, engineering uploads, abnormal inter-zone traffic. 14 event sources connected. Threat hunting queries |
-| **Incident Response** | P1-P4 cases with zone/conduit impact. OT playbooks with safety gates (never auto-disrupt without policy). Evidence locker (PCAPs, logs, PLC state, timelines) with chain of custody. Contact trees (operations, CISO, vendors, integrators, legal, external IR) |
-| **Segmentation Policy** | Zone/conduit policy with allowed protocols, ports, time windows. Change simulation with blast radius preview. DMZ architecture recommendations. Unidirectional gateway placement. Continuous traffic-vs-policy validation |
-| **Compliance & Audit** | 6 frameworks: IEC 62443, NIST 800-82, NERC CIP, ATT&CK ICS, CIS v8.1, CISA. 1,247 controls tracked. Audit-ready reports (assets, access, patches, EOL, incidents, exceptions). Platform deployment: on-prem first, lightweight collectors, store-and-forward, HA, API-first, multi-site |
-
----
-
-## Architecture
-
-```
-ConduitShield Platform
-│
-├── DISCOVER MODE
-│   ├── Passive Network Discovery (SPAN/TAP)
-│   ├── Full Asset Inventory (vendor, model, firmware, protocol, zone)
-│   ├── Auto-built Topology with Purdue Levels
-│   ├── Protocol-aware Parsing (Modbus, DNP3, S7comm, CIP, OPC UA)
-│   └── Communication Baselines + Rogue Device Detection
-│
-├── DEFEND MODE
-│   ├── Identity & Access Management (RBAC/ABAC, MFA, JIT)
-│   ├── Privileged Access Workflow (session recording, command logging)
-│   ├── Default Credential Detection & Forced Replacement
-│   ├── Vulnerability Correlation (ICS-CERT, vendor advisories)
-│   ├── Patch Workflow (assess → test → schedule → deploy → verify → rollback)
-│   ├── Compensating Control Tracking
-│   ├── Config Drift Detection & Golden Image Comparison
-│   ├── SBOM Ingest & Supply Chain Mapping
-│   ├── IoT Onboarding & Secure Configuration
-│   ├── Certificate & Key Lifecycle Management
-│   ├── Firmware Update Validation (signature, checksum, rollback)
-│   ├── Zone/Conduit Policy Builder
-│   ├── Segmentation Continuous Validation
-│   └── Change Simulation (blast radius preview)
-│
-├── RESPOND MODE
-│   ├── Event Collection (OT sensors, HMIs, SCADA, historians, firewalls)
-│   ├── Process-aware Anomaly Detection
-│   ├── MITRE ATT&CK for ICS Mapping (47 techniques)
-│   ├── Audit Log Storage with Integrity Protection
-│   ├── Incident Cases (severity, zones, impact, containment)
-│   ├── OT-specific Playbooks
-│   ├── Evidence Locker (logs, PCAPs, timelines, chain of custody)
-│   ├── Safety-aware Response Gates
-│   └── Contact Trees (vendors, operations, legal, responders)
-│
-└── PLATFORM
-    ├── On-premises First (optional hybrid analytics)
-    ├── Lightweight Collectors for Plants/Substations
-    ├── Store-and-forward for Low-bandwidth Sites
-    ├── API-first Integration (SIEM, SOAR, CMDB, IAM)
-    └── Multi-site Tenancy (enterprise, MSSP)
-```
-
----
-
-## Standards Alignment
-
-| Standard | Version | Coverage |
-|----------|---------|----------|
-| **ISA/IEC 62443** | 2018 | Zones/conduits, security levels, system requirements, component requirements |
-| **NIST SP 800-82** | Rev 3 | OT security guide, network architecture, access control, monitoring |
-| **NERC CIP** | v7 | Critical infrastructure protection for bulk electric systems |
-| **MITRE ATT&CK for ICS** | v14 | 47 techniques mapped with detection rules and hunting queries |
-| **CIS Controls** | v8.1 | Implementation groups 1-3 mapped to OT context |
-| **CISA ICS Guidelines** | 2024 | Secure-by-design, default credential elimination, SBOM |
-| **NIST IoT Cybersecurity** | NIST IR 8259 | Device identity, logical access, software update, telemetry |
-
----
-
-## ICS Protocol Support
-
-| Protocol | Port | Standard | Use Case |
-|----------|------|----------|----------|
-| Modbus/TCP | 502 | IEC 61158 | PLCs, RTUs, sensors |
-| DNP3 | 20000 | IEEE 1815 | Substations, water/wastewater |
-| S7comm/S7comm+ | 102 | Siemens | S7-300/400/1200/1500 PLCs |
-| EtherNet/IP (CIP) | 44818 | IEC 61158 | Rockwell/Allen-Bradley |
-| OPC UA | 4840 | IEC 62541 | HMIs, SCADA, historians |
-| BACnet/IP | 47808 | ISO 16484-5 | Building management |
-| IEC 60870-5-104 | 2404 | IEC 60870 | Power grid SCADA |
-| MQTT | 1883 | ISO/IEC 20922 | IoT sensors, telemetry |
-| CoAP | 5683 | RFC 7252 | Constrained IoT devices |
-| TriStation | 1502 | Schneider | Safety instrumented systems |
-| PROFINET |: | IEC 61158 | Siemens automation |
-| Foundation Fieldbus |: | IEC 61158 | Process instrumentation |
-
----
-
-## OT Incident Playbooks
-
-ConduitShield includes OT-specific playbooks designed around safety and operational continuity:
-
-| Playbook | Key Principle |
-|----------|---------------|
-| **Unauthorized PLC Write** | Isolate source, verify process state BEFORE any PLC action, compare against golden backup |
-| **Ransomware on OT-adjacent** | Sever IT-OT conduit, verify DMZ integrity, check for lateral movement to L2/L1 |
-| **Unauthorized Logic Change** | Freeze engineering access, diff current vs golden program, engage vendor if needed |
-| **Unsafe Cross-zone Traffic** | Block at conduit firewall, investigate source, verify no process impact before enforcement |
-| **Vendor Session Compromise** | Terminate session immediately, audit all changes made, rotate credentials, review logs |
-| **Rogue Device Detection** | Port-disable at switch, capture traffic, identify device, assess blast radius |
-
----
-
-## Quick Start
-
-### Online
-
-**[https://siteq8.github.io/ConduitShield](https://siteq8.github.io/ConduitShield)**
-
-Login: `admin` / `OT@Secure2025`
-
-### Local
+The console is at [siteq8.github.io/ConduitShield](https://siteq8.github.io/ConduitShield/). It is one page, so a copy on your machine works as well:
 
 ```bash
 git clone https://github.com/SiteQ8/ConduitShield.git
-cd ConduitShield
-open docs/index.html
+cd ConduitShield/docs
+python3 -m http.server 8000      # then open http://localhost:8000
 ```
 
----
+## The nine views
 
-## What Ships in v1
+| View | The question it answers | Address |
+|---|---|---|
+| Overview | Which conduit was broken today, and what else happened | `#overview` |
+| Assets | What is on the network, and which version does it run | `#assets` |
+| Conduits | What may pass between two zones, and what passed against the rule | `#segment` |
+| Access | Who is connected from outside, who approved it, and is it recorded | `#access` |
+| Vulnerabilities | Which published weaknesses apply here, and what is being done | `#vuln` |
+| IoT devices | Has a sensor earned its place on the network | `#iot` |
+| Detection | Which techniques in ATT&CK for ICS have a rule, and which have none | `#detect` |
+| Incidents | What to do next, and who holds the evidence | `#incident` |
+| Standards | Where the plant stands against six references | `#comply` |
 
-For v1, the feature set prioritizes **safe, passive capabilities** that deliver value without taking operational risks:
+![The incidents view: six steps after an unauthorised write to a controller, the active incidents and the evidence](docs/screenshots/incidents.webp)
 
-| Feature | Status |
-|---------|--------|
-| Passive asset discovery & inventory | Demo |
-| Topology with Purdue zone mapping | Demo |
-| Zone/conduit policy builder | Demo |
-| Firmware vulnerability correlation (ICS-CERT) | Demo |
-| Secure remote access monitoring | Demo |
-| MITRE ATT&CK for ICS detections | Demo |
-| Incident cases with OT playbooks | Demo |
-| IoT device lifecycle controls | Demo |
-| Multi-standard compliance dashboard | Demo |
+## The rules behind it
 
----
+- **Listen, do not scan.** The inventory is built from a copy of the traffic, because a scan can stop a controller.
+- **A zone and a conduit come first.** Every alert, session and incident names the level it belongs to.
+- **The process before the network.** No step in an incident stops a machine before the operations team has said that the plant is safe.
+- **A vendor is a visitor.** Remote access has a purpose, an approval and a recording.
 
-## Red Flags This Tool Avoids
+## The first move
 
-Based on NIST, CISA, and ISA/IEC 62443 guidance, ConduitShield is designed to avoid common OT security tool pitfalls:
+| Case | First move |
+|---|---|
+| Unauthorised write to a controller | Isolate the source, then confirm that the process is safe before touching the controller |
+| Ransomware near the plant | Cut the conduit to the office network, then check the DMZ |
+| A change in controller logic | Freeze engineering access and compare the program with the approved copy |
+| Unsafe traffic between zones | Check the effect on the process, then block at the conduit |
+| A vendor session taken over | End the session and list every change it made |
+| An unknown device | Close its switch port and find out what it reached |
 
-| Red Flag | ConduitShield Approach |
-|----------|----------------------|
-| Active-scan only | Passive-first from SPAN/TAP |
-| Relies on default credentials | Detects and forces replacement |
-| Weak logging | Full audit trail with integrity protection |
-| No patch visibility | Firmware/software version tracking + ICS-CERT correlation |
-| Ignores OT safety | Safety-aware response gates, no auto-disruption |
-| Flat network assumption | ISA/IEC 62443 zones & conduits as first-class concept |
-| Vendor lock-in | API-first, open integration with SIEM/SOAR/CMDB |
+## The protocols it names
 
----
+| Protocol | Port | Reference | Where it is found |
+|---|---|---|---|
+| Modbus/TCP | 502 | IEC 61158 | Controllers, RTUs, sensors |
+| DNP3 | 20000 | IEEE 1815 | Substations, water |
+| S7comm | 102 | Siemens | S7 controllers |
+| EtherNet/IP | 44818 | IEC 61158 | Rockwell controllers |
+| OPC UA | 4840 | IEC 62541 | Operator stations, SCADA, historians |
+| BACnet/IP | 47808 | ISO 16484-5 | Buildings |
+| IEC 60870-5-104 | 2404 | IEC 60870 | Power grids |
+| MQTT | 1883 | ISO/IEC 20922 | Sensors |
+| CoAP | 5683 | RFC 7252 | Small IoT devices |
+| TriStation | 1502 | Schneider Electric | Safety systems |
+| PROFINET | | IEC 61158 | Siemens automation |
+| Foundation Fieldbus | | IEC 61158 | Process instruments |
+
+## What is real in it
+
+The CVE numbers and the products they belong to, the technique numbers of ATT&CK and the names of the standards are real. The plant, its devices, its scores and its incidents are invented, and vendor names only describe the kind of device.
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+ConduitShield is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When IEC 62443 or the OT controls of a Gulf state change, the screen is revised first, and the drawing of zones and conduits in the book is checked against it. It adds:
+
+- A vendor’s remote session, with who approved it and whether it was recorded (chapter 11, Security Architecture in Practice)
+- A plant drawn by its zones and conduits, with what each conduit allows and what broke the rule (chapter 14, Critical Infrastructure and Operational Technology)
+- The steps after an unauthorised write to a controller, in which the safety of the process comes first (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://siteq8.github.io/ConduitShield/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+ConduitShield نموذج لشاشة تراقب أمن مصنع افتراضي، بنيت على المناطق والقنوات في معيار IEC 62443، وهو لمن يدرس أمن الأنظمة الصناعية أو يكتب متطلبات شاشة مثلها.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+إذا تغير معيار IEC 62443 أو ضوابط الأنظمة التشغيلية في إحدى دول الخليج العربي عدلت الشاشة أولا، ثم راجعنا عليها رسم المناطق والقنوات في الكتاب.
+
+- جلسة مورد من بعد، ومن وافق عليها وهل سجلت (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
+- مصنع مرسوم بمناطقه وقنواته، ومع كل قناة ما يسمح بمروره وما خالفه (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
+- خطوات التعامل مع أمر كتابة غير مصرح به إلى وحدة تحكم، وأولها سلامة العملية (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+
+في [صفحة عن الأداة](https://siteq8.github.io/ConduitShield/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
-
----
-
-<div align="center">
-  <sub>ConduitShield, Passive-first cybersecurity for OT, ICS, and IIoT</sub><br>
-  <sub>ISA/IEC 62443 · NIST SP 800-82 · NERC CIP · MITRE ATT&CK for ICS · CISA</sub><br>
-  <sub><a href="https://github.com/SiteQ8">@SiteQ8</a>, Ali AlEnezi</sub>
-</div>
+MIT. See [LICENSE](LICENSE).

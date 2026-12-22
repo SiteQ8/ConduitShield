@@ -1,504 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConduitShield — OT/ICS/IIoT Security Platform</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%23D97706'/><text x='8' y='12.5' text-anchor='middle' font-size='9' fill='%23000' font-weight='bold'>CS</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600;700&family=Overpass:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConduitShield, a security console for an industrial network</title>
+<meta name="description" content="A model of a security console for operational technology: nine views of an invented plant, built on the zones and conduits of IEC 62443.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/ConduitShield/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ConduitShield">
+<meta property="og:description" content="Nine views of an invented plant, built on the zones and conduits of IEC 62443.">
+<meta property="og:url" content="https://siteq8.github.io/ConduitShield/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria'; font-weight: 600; font-display: swap; src: url('about/fonts/alexandria-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria'; font-weight: 400; font-display: swap; src: url('about/fonts/alexandria-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF; }
 :root {
-  --bg: #111214; --bg2: #18191D; --bg3: #1E2024; --surface: #252830;
-  --text: #D4D4D8; --text2: #8B8D94; --text3: #52545C;
-  --amber: #D97706; --amber2: #F59E0B; --amber-dim: rgba(217,119,6,0.06);
-  --cyan: #06B6D4; --red: #EF4444; --green: #22C55E; --purple: #A855F7;
-  --border: #2E3038;
-  --mono: 'Overpass Mono', monospace; --sans: 'Overpass', system-ui, sans-serif;
+  color-scheme: dark;
+  --bg: #17161c; --deep: #111015; --panel: #211f29; --line: #383544; --edge: #6b677c;
+  --ink: #edecf1; --soft: #b7b4c3; --amber: #f6ae2d; --on: #1c1508;
+  --bad: #ff978c; --ok: #93d3a8;
+  --face: 'Alexandria', system-ui, sans-serif;
+  --code: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --margin: clamp(16px, 3vw, 32px);
 }
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 .9375rem/1.6 var(--face); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; }
+a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: .28em; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem); line-height: 1.3; }
+h2 { font-size: 1.125rem; line-height: 1.45; }
+h3 { font-size: 1rem; line-height: 1.5; }
+code { font-family: var(--code); font-size: .92em; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.wrap { width: min(1320px, 100% - 2 * var(--margin)); margin-inline: auto; }
+.skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 5; padding: 12px 16px; background: var(--amber); color: var(--on); }
+.skip:focus { top: 12px; }
+.bad { color: var(--bad); } .warn { color: var(--amber); } .ok { color: var(--ok); }
 
-body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
+.top { background: var(--deep); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; min-height: 72px; padding-block: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 .9375rem/1.3 var(--face); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.link:hover { color: var(--amber); text-decoration: underline; }
+.link:active, .tab:active { opacity: .8; }
 
-/* ===== LOGIN ===== */
-.login-screen {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: var(--bg); z-index: 10000;
-  display: flex; align-items: center; justify-content: center;
+/* nine views, grouped by what the team is doing */
+.views { background: var(--deep); border-bottom: 1px solid var(--line); }
+.views .wrap { display: flex; flex-wrap: wrap; gap: 4px 40px; }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.group > span { color: var(--soft); font-size: .875rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.tab { min-height: 48px; padding: 4px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: 400 .9375rem/1.3 var(--face); cursor: pointer; }
+.tab:hover { color: var(--amber); }
+.tab[aria-current] { border-bottom-color: var(--amber); color: var(--amber); font-weight: 600; }
+
+.view { display: none; padding-block: 32px 56px; }
+.view.on { display: block; }
+.intro { max-width: 72ch; margin-top: 4px; color: var(--soft); }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin-top: 24px; background: var(--line); border: 1px solid var(--line); }
+.figures div { padding: 16px 20px; background: var(--panel); }
+.figures dt { color: var(--soft); font-size: .875rem; }
+.figures dd { margin-top: 4px; font-size: 1.5rem; line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; margin-top: 40px; align-items: start; }
+.block + .block { margin-top: 40px; }
+.view > .wrap > .block { margin-top: 40px; }
+.cols > .block + .block { margin-top: 0; }
+
+/* the plant from the office down to the process: a bar for a zone, a line for a conduit */
+.plant { margin-top: 16px; }
+.zone { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 20px; background: var(--panel); border: 1px solid var(--line); }
+.zone b { font-weight: 400; color: var(--soft); }
+.zone strong { font-weight: 600; }
+.zone span { color: var(--soft); font-variant-numeric: tabular-nums; }
+.zone.edge { background: var(--deep); }
+.way { position: relative; padding: 10px 20px 10px 5.5rem; padding-inline-start: calc(5.5rem + 37px); font-size: .875rem; line-height: 1.5; color: var(--soft); }
+.way::before { content: ''; position: absolute; inset-inline-start: 36px; top: 0; bottom: 0; width: 3px; background: var(--ok); }
+.way.two::before { background: var(--amber); } .way.five::before { background: var(--bad); }
+.way.none::before { background: var(--line); }
+
+.log { margin-top: 16px; border-top: 1px solid var(--line); }
+.log li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.log time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.log p { grid-column: 2; color: var(--soft); }
+.pairs { margin-top: 16px; border-top: 1px solid var(--line); }
+.pairs div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.pairs dt { color: var(--soft); }
+
+.scroll { margin-top: 16px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 20px 12px 0; border-top: 1px solid var(--line); text-align: start; vertical-align: top; }
+thead th { padding-block: 0 8px; border: 0; font-weight: 400; font-size: .875rem; color: var(--soft); white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+tbody th { font-weight: 600; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+.nw { white-space: nowrap; }
+
+.steps { counter-reset: s; margin-top: 16px; border-top: 1px solid var(--line); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 12px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); font-weight: 600; color: var(--amber); }
+.steps p { grid-column: 2; color: var(--soft); }
+
+.foot { padding-block: 28px; background: var(--deep); border-top: 1px solid var(--line); color: var(--soft); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; }
+.foot p { max-width: 80ch; }
+
+@media (max-width: 940px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .views .wrap { gap: 0; padding-block: 8px; }
+  .group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); width: 100%; gap: 0 12px; align-items: start; }
+  .group > span { grid-row: 1 / span 4; line-height: 44px; }
+  .tabs { gap: 0 16px; }
+  .tab { min-height: 44px; }
+  .top .wrap { gap: 0 16px; } .links { gap: 0 16px; }
+  .zone { grid-template-columns: 4.5rem minmax(0, 1fr); padding-inline: 16px; }
+  .zone span { grid-column: 2; }
+  .way { padding-inline-start: calc(4.5rem + 32px); }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.login-screen.hidden { display: none; }
-.login-card {
-  background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
-  padding: 36px; width: 400px; max-width: 92vw; position: relative; z-index: 1;
-}
-.login-card h1 { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: var(--amber); text-align: center; margin-bottom: 2px; }
-.login-card .sub { font-size: 0.75rem; color: var(--text3); text-align: center; margin-bottom: 20px; }
-.login-field { margin-bottom: 12px; }
-.login-field label { display: block; font-family: var(--mono); font-size: 0.65rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-.login-field input { width: 100%; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-family: var(--mono); font-size: 0.85rem; outline: none; }
-.login-field input:focus { border-color: var(--amber); }
-.login-submit { width: 100%; padding: 11px; background: var(--amber); color: #000; border: none; border-radius: 6px; font-family: var(--mono); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
-.login-submit:hover { background: var(--amber2); }
-.login-error { color: var(--red); font-family: var(--mono); font-size: 0.7rem; text-align: center; margin-top: 6px; min-height: 16px; }
-.login-creds { margin-top: 16px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-family: var(--mono); font-size: 0.72rem; }
-.login-creds b { color: var(--amber); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
-.cred-val { color: var(--text); cursor: pointer; border: 1px solid var(--border); padding: 2px 8px; border-radius: 3px; display: inline-block; margin: 0 2px; }
-.cred-val:hover { border-color: var(--amber); color: var(--amber); }
-
-/* ===== APP SHELL ===== */
-.app-shell { display: none; }
-.app-shell.visible { display: block; }
-
-.topbar {
-  background: var(--bg2); border-bottom: 1px solid var(--border);
-  padding: 0 16px; height: 48px; display: flex; align-items: center; justify-content: space-between;
-}
-.topbar-left { display: flex; align-items: center; gap: 10px; }
-.brand { font-family: var(--mono); font-size: 0.88rem; font-weight: 700; color: var(--amber); }
-.brand span { color: var(--text3); font-weight: 400; font-size: 0.65rem; margin-left: 6px; }
-.mode-pills { display: flex; gap: 2px; background: var(--bg); border-radius: 6px; padding: 2px; border: 1px solid var(--border); }
-.mode-pill { padding: 5px 14px; border-radius: 4px; font-family: var(--mono); font-size: 0.65rem; font-weight: 600; color: var(--text3); cursor: pointer; }
-.mode-pill.active { background: var(--amber); color: #000; }
-.topbar-right { display: flex; align-items: center; gap: 8px; }
-.passive-badge { display: flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 0.62rem; color: var(--green); }
-.passive-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 2s infinite; }
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-.logout-btn { padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); background: none; font-family: var(--mono); font-size: 0.62rem; color: var(--text3); cursor: pointer; }
-.logout-btn:hover { border-color: var(--red); color: var(--red); }
-
-/* Nav */
-.nav-bar {
-  background: var(--bg2); border-bottom: 1px solid var(--border);
-  padding: 0 16px; display: flex; gap: 0; overflow-x: auto;
-}
-.nav-bar::-webkit-scrollbar { display: none; }
-.nav-tab {
-  padding: 10px 14px; font-family: var(--mono); font-size: 0.65rem; font-weight: 600;
-  color: var(--text3); cursor: pointer; border: none; background: none;
-  border-bottom: 2px solid transparent; white-space: nowrap;
-}
-.nav-tab:hover { color: var(--text); }
-.nav-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
-
-/* Content */
-.main { max-width: 1300px; margin: 0 auto; padding: 14px 16px 40px; }
-.page { display: none; }
-.page.active { display: block; }
-
-/* Cards & Metrics */
-.metrics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
-@media (max-width: 900px) { .metrics { grid-template-columns: repeat(3, 1fr); } }
-.metric { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
-.metric-val { font-family: var(--mono); font-size: 1.6rem; font-weight: 700; }
-.metric-label { font-size: 0.65rem; color: var(--text3); margin-top: 2px; }
-.metric-sub { font-family: var(--mono); font-size: 0.58rem; color: var(--text3); margin-top: 4px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; }
-.card-title { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--amber); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 700px) { .row2 { grid-template-columns: 1fr; } }
-.sec-label { font-family: var(--mono); font-size: 0.62rem; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin: 16px 0 8px; }
-
-/* Table */
-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
-th { text-align: left; padding: 8px; font-family: var(--mono); font-size: 0.6rem; color: var(--amber); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; }
-td { padding: 8px; border-bottom: 1px solid var(--border); color: var(--text2); }
-tr:hover td { background: var(--bg3); }
-.badge { display: inline-block; padding: 2px 6px; border-radius: 3px; font-family: var(--mono); font-size: 0.55rem; font-weight: 600; }
-.b-crit { background: rgba(239,68,68,0.12); color: #EF4444; border: 1px solid rgba(239,68,68,0.2); }
-.b-high { background: rgba(245,158,11,0.12); color: #F59E0B; border: 1px solid rgba(245,158,11,0.2); }
-.b-med { background: rgba(6,182,212,0.12); color: #06B6D4; border: 1px solid rgba(6,182,212,0.2); }
-.b-low { background: rgba(34,197,94,0.12); color: #22C55E; border: 1px solid rgba(34,197,94,0.2); }
-.b-info { background: rgba(168,85,247,0.12); color: #A855F7; border: 1px solid rgba(168,85,247,0.2); }
-
-/* Zone */
-.zone-row { padding: 10px 14px; border-radius: 6px; margin-bottom: 4px; border: 1px solid; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 600; }
-.zone-detail { font-family: var(--mono); font-size: 0.62rem; font-weight: 400; color: var(--text2); }
-
-/* Timeline */
-.alert-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.alert-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
-.alert-time { font-family: var(--mono); font-size: 0.6rem; color: var(--text3); }
-.alert-title { font-weight: 600; font-size: 0.8rem; margin: 1px 0; }
-.alert-desc { font-size: 0.72rem; color: var(--text2); }
-
-/* Playbook */
-.play-step { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.play-num { width: 28px; height: 28px; border-radius: 50%; background: var(--amber-dim); border: 1px solid var(--amber); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.68rem; font-weight: 700; color: var(--amber); flex-shrink: 0; }
-.play-text { font-size: 0.8rem; color: var(--text2); line-height: 1.6; }
-
-/* Baseline */
-.bl-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--text2); }
-
-/* Features */
-.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-.feat-item { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-.feat-name { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.feat-desc { font-size: 0.7rem; color: var(--text3); line-height: 1.6; }
-
-.footer { text-align: center; padding: 24px; font-family: var(--mono); font-size: 0.62rem; color: var(--text3); border-top: 1px solid var(--border); margin-top: 20px; }
-.footer a { color: var(--amber); text-decoration: none; }
 </style>
+<meta property="og:image" content="https://siteq8.github.io/ConduitShield/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="about/mark.svg" width="40" height="40" alt=""><span>ConduitShield</span></a>
+    <nav class="links" aria-label="Site">
+      <a class="link sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+      <a class="link" href="https://github.com/SiteQ8/ConduitShield">GitHub</a>
+      <button type="button" class="link sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    </nav>
+  </div>
+</header>
+<nav class="views" id="views" aria-label="Views">
+  <div class="wrap">
+    <div class="group"><span>Discover</span><div class="tabs">
+      <button type="button" class="tab" data-page="overview" aria-current="page">Overview</button>
+      <button type="button" class="tab" data-page="assets">Assets</button>
+    </div></div>
+    <div class="group"><span>Defend</span><div class="tabs">
+      <button type="button" class="tab" data-page="segment">Conduits</button>
+      <button type="button" class="tab" data-page="access">Access</button>
+      <button type="button" class="tab" data-page="vuln">Vulnerabilities</button>
+      <button type="button" class="tab" data-page="iot">IoT devices</button>
+    </div></div>
+    <div class="group"><span>Respond</span><div class="tabs">
+      <button type="button" class="tab" data-page="detect">Detection</button>
+      <button type="button" class="tab" data-page="incident">Incidents</button>
+    </div></div>
+    <div class="group"><span>Report</span><div class="tabs">
+      <button type="button" class="tab" data-page="comply">Standards</button>
+    </div></div>
+  </div>
+</nav>
+<main id="main">
 
-<!-- ===== LOGIN SCREEN ===== -->
-<div class="login-screen" id="loginScreen">
-  <div class="login-card">
-    <h1>ConduitShield</h1>
-    <div class="sub">Passive-first cybersecurity for OT, ICS, and IIoT</div>
-    <div class="login-field">
-      <label>Username</label>
-      <input type="text" id="inputUser" autocomplete="off">
-    </div>
-    <div class="login-field">
-      <label>Password</label>
-      <input type="password" id="inputPass">
-    </div>
-    <button class="login-submit" id="btnLogin">Sign In</button>
-    <div class="login-error" id="loginError"></div>
-    <div class="login-creds">
-      <b>Demo Credentials</b>
-      <div style="margin: 4px 0">
-        Username: <span class="cred-val" id="fillCred">admin</span>
-        Password: <span class="cred-val" id="fillCred2">OT@Secure2025</span>
+<section class="view on" id="page-overview" aria-labelledby="h-overview">
+  <div class="wrap">
+    <h1 id="h-overview">The plant today</h1>
+    <p class="intro">An invented plant with 2,461 assets. Every figure on these screens is a sample, and nothing here is connected to a real network.</p>
+    <dl class="figures">
+      <div><dt>Assets seen</dt><dd>2,461</dd></div>
+      <div><dt>Conduits</dt><dd>34</dd></div>
+      <div><dt>Conduit violations</dt><dd class="bad">7</dd></div>
+      <div><dt>Critical weaknesses</dt><dd class="bad">23</dd></div>
+      <div><dt>Remote sessions now</dt><dd>8</dd></div>
+    </dl>
+    <div class="cols">
+      <div class="block" id="zones">
+        <h2>Zones and the conduits between them</h2>
+        <ol class="plant">
+          <li class="zone"><b>Level 5</b> <strong>Enterprise</strong> <span>142 assets</span></li>
+          <li class="way none">No conduit goes further down than level 4</li>
+          <li class="zone"><b>Level 4</b> <strong>Site business</strong> <span>89 assets</span></li>
+          <li class="way"><span class="ok">C-02, clean.</span> HTTPS only</li>
+          <li class="zone edge"><b>Level 3.5</b> <strong>Industrial DMZ</strong> <span>24 assets</span></li>
+          <li class="way two"><span class="warn">C-03, 2 violations.</span> OPC UA, for reading only</li>
+          <li class="zone"><b>Level 3</b> <strong>Site operations</strong> <span>156 assets</span></li>
+          <li class="way"><span class="ok">C-01, clean.</span> OPC UA and Modbus</li>
+          <li class="zone"><b>Level 2</b> <strong>Supervision</strong> <span>312 assets</span></li>
+          <li class="way five"><span class="bad">C-05, 5 violations.</span> S7comm and EtherNet/IP</li>
+          <li class="zone"><b>Level 1</b> <strong>Controllers</strong> <span>487 assets</span></li>
+          <li class="way none">Wired signals, not a network</li>
+          <li class="zone"><b>Level 0</b> <strong>The process</strong> <span>1,251 assets</span></li>
+        </ol>
       </div>
-      <div style="font-size: 0.6rem; color: var(--text3); margin-top: 4px;">Click to auto-fill</div>
+      <div>
+        <div class="block" id="alerts">
+          <h2>Alerts</h2>
+          <ul class="log">
+            <li><time datetime="14:23">14:23</time><h3>A Modbus write to <span class="nw">PLC-047</span> from an unknown address</h3><p>Function code 6 from 10.10.8.99, which is not an engineering station. The conduit firewall dropped it. <span class="bad">Critical</span></p></li>
+            <li><time datetime="09:15">09:15</time><h3>Five failed logins to <span class="nw">PLC-001</span> with the default account</h3><p>From EWS-001, ATT&amp;CK T0812. The account is locked. <span class="bad">Critical</span></p></li>
+            <li><time datetime="07:41">07:41</time><h3>HMI-003 no longer matches its reference image</h3><p>12 registry changes and a program that was not there. <span class="warn">High</span></p></li>
+            <li><time datetime="04:02">04:02</time><h3>A device on level 2 that is not in the inventory</h3><p>It appeared on VLAN 120 and speaks to two operator stations. <span class="warn">High</span></p></li>
+            <li><time datetime="02:30">02:30</time><h3>A vendor session on <span class="nw">PLC-001</span></h3><p>A firmware check, approved by the plant owner and recorded. <span class="ok">Expected</span></p></li>
+          </ul>
+        </div>
+        <div class="block" id="normal">
+          <h2>What is normal on this network</h2>
+          <dl class="pairs">
+            <div><dt>Level 2 to level 1</dt><dd>Modbus, S7comm and EtherNet/IP</dd></div>
+            <div><dt>Not expected on level 2</dt><dd class="bad">SMBv1, seen today</dd></div>
+            <div><dt>New pairs in 24 hours</dt><dd class="warn">3</dd></div>
+            <div><dt>Polling rate</dt><dd class="ok">Unchanged</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ===== APP ===== -->
-<div class="app-shell" id="appShell">
-
-<!-- Topbar -->
-<div class="topbar">
-  <div class="topbar-left">
-    <span class="brand">ConduitShield <span>v1.0</span></span>
-    <div class="mode-pills">
-      <div class="mode-pill active">Discover</div>
-      <div class="mode-pill">Defend</div>
-      <div class="mode-pill">Respond</div>
+<section class="view" id="page-assets" aria-labelledby="h-assets">
+  <div class="wrap">
+    <h1 id="h-assets">Assets</h1>
+    <p class="intro">Built by listening to a copy of the traffic. No device is scanned, because a scan can stop a controller.</p>
+    <dl class="figures">
+      <div><dt>Assets</dt><dd>2,461</dd></div>
+      <div><dt>Answering now</dt><dd>2,318</dd></div>
+      <div><dt>With a known weakness</dt><dd class="bad">67</dd></div>
+      <div><dt>Past the end of support</dt><dd class="warn">18</dd></div>
+      <div><dt>Industrial protocols</dt><dd>12</dd></div>
+    </dl>
+    <div class="block">
+      <h2>Inventory, nine of 2,461</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Inventory">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">What it does</th><th scope="col">Device</th><th scope="col">Version</th><th scope="col">Protocol</th><th scope="col">Level</th><th scope="col">Address</th><th scope="col">State</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="nw">PLC-001</th><td>Main process controller</td><td>Siemens S7-1500</td><td>V2.9.7</td><td>S7comm-plus</td><td>1</td><td>10.10.1.10</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">PLC-002</th><td>Water treatment controller</td><td>Allen-Bradley ControlLogix</td><td>V33.011</td><td>EtherNet/IP</td><td>1</td><td>10.10.1.11</td><td class="bad">Vulnerable</td></tr>
+            <tr><th scope="row" class="nw">SIS-001</th><td>Safety system</td><td>Triconex 3008</td><td>V10.6</td><td>TriStation</td><td>1</td><td>10.10.1.100</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">DCS-001</th><td>Distributed control system</td><td>Yokogawa CENTUM VP</td><td>R6.09</td><td>OPC UA</td><td>1</td><td>10.10.1.200</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">RTU-001</th><td>Substation RTU</td><td>GE D400</td><td>V8.1</td><td>DNP3</td><td>1</td><td>10.10.2.20</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">HMI-001</th><td>Operator station</td><td>AVEVA</td><td>2023 R1</td><td>OPC UA</td><td>2</td><td>10.10.3.30</td><td class="warn">Update waiting</td></tr>
+            <tr><th scope="row" class="nw">SRV-001</th><td>SCADA server</td><td>AVEVA</td><td>2023.1</td><td>Modbus</td><td>3</td><td>10.10.4.41</td><td class="warn">Update waiting</td></tr>
+            <tr><th scope="row" class="nw">FW-001</th><td>Firewall of the DMZ</td><td>Palo Alto PA-3260</td><td>PAN-OS 11.1.2</td><td>All conduits</td><td>3.5</td><td>10.10.5.1</td><td class="bad">Vulnerable</td></tr>
+            <tr><th scope="row" class="nw">IOT-001</th><td>Broker for the sensors</td><td>Eclipse Mosquitto</td><td>2.0.18</td><td>MQTT</td><td>3</td><td>10.10.9.10</td><td class="ok">Good</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
-  <div class="topbar-right">
-    <div class="passive-badge"><span class="passive-dot"></span> PASSIVE MODE</div>
-    <button class="logout-btn" id="btnLogout">admin [logout]</button>
+</section>
+
+<section class="view" id="page-segment" aria-labelledby="h-segment">
+  <div class="wrap">
+    <h1 id="h-segment">Conduits</h1>
+    <p class="intro">Each conduit names two zones and what may pass between them. Anything else is a violation, even when the firewall lets it through.</p>
+    <dl class="figures">
+      <div><dt>Zones</dt><dd>12</dd></div>
+      <div><dt>Conduits</dt><dd>34</dd></div>
+      <div><dt>Violations</dt><dd class="bad">7</dd></div>
+      <div><dt>Traffic that fits its rule</dt><dd>93%</dd></div>
+    </dl>
+    <div class="block">
+      <h2>Five of the 34</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Conduits">
+        <table>
+          <thead><tr><th scope="col">Conduit</th><th scope="col">From</th><th scope="col">To</th><th scope="col">What may pass</th><th scope="col">Violations</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">C-01</th><td>Level 3, operations</td><td>Level 2, supervision</td><td>OPC UA on 4840, Modbus on 502</td><td class="ok">None</td></tr>
+            <tr><th scope="row">C-02</th><td>Level 4, business</td><td>Level 3.5, DMZ</td><td>HTTPS on 443</td><td class="ok">None</td></tr>
+            <tr><th scope="row">C-03</th><td>Level 3.5, DMZ</td><td>Level 3, operations</td><td>OPC UA on 4840, for reading only</td><td class="warn">2</td></tr>
+            <tr><th scope="row">C-05</th><td>Level 2, supervision</td><td>Level 1, controllers</td><td>S7comm on 102, EtherNet/IP on 44818</td><td class="bad">5</td></tr>
+            <tr><th scope="row">C-06</th><td>Remote access gateway</td><td>Level 3.5, DMZ</td><td>IPsec, for an approved and recorded session</td><td class="ok">None</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<!-- Nav -->
-<div class="nav-bar" id="navBar">
-  <button class="nav-tab active" data-page="overview">Overview</button>
-  <button class="nav-tab" data-page="assets">Assets</button>
-  <button class="nav-tab" data-page="access">Access</button>
-  <button class="nav-tab" data-page="vuln">Vulnerabilities</button>
-  <button class="nav-tab" data-page="iot">IoT Controls</button>
-  <button class="nav-tab" data-page="detect">Detection</button>
-  <button class="nav-tab" data-page="incident">Incidents</button>
-  <button class="nav-tab" data-page="segment">Segmentation</button>
-  <button class="nav-tab" data-page="comply">Compliance</button>
-</div>
-
-<div class="main">
-
-<p class="demo-note" style="margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--amber);background:var(--bg2);border-radius:6px;font-size:12px;line-height:1.5;color:var(--text2)"><strong>Demo data:</strong> the results shown here are hardcoded samples that only show how the tool works. Every organisation and domain in them is fictional, and vendor names only describe the kind of device.</p>
-
-<!-- ===== OVERVIEW ===== -->
-<div class="page active" id="page-overview">
-<div class="metrics">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">2,461</div><div class="metric-label">Assets Monitored</div><div class="metric-sub">PLCs, RTUs, HMIs, DCS, SIS</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">12</div><div class="metric-label">Zones / 34 Conduits</div><div class="metric-sub">ISA/IEC 62443 enforced</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">23</div><div class="metric-label">Critical Vulns</div><div class="metric-sub">Firmware correlation active</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">71.5%</div><div class="metric-label">Compliance Score</div><div class="metric-sub">6 frameworks tracked</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--purple)">8</div><div class="metric-label">Remote Sessions</div><div class="metric-sub">JIT + MFA + recorded</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">47</div><div class="metric-label">ATT&CK Techniques</div><div class="metric-sub">ICS matrix coverage</div></div>
-</div>
-<div class="row2">
-<div class="card">
-  <div class="card-title">Purdue Model — Zone Health</div>
-  <div class="zone-row" style="background:rgba(168,85,247,0.06);border-color:rgba(168,85,247,0.2);color:#A855F7">L5 Enterprise <span class="zone-detail">142 assets · 2 findings · 3 conduits</span></div>
-  <div class="zone-row" style="background:rgba(59,130,246,0.06);border-color:rgba(59,130,246,0.2);color:#3B82F6">L4 Site Business <span class="zone-detail">89 assets · 5 findings · 4 conduits</span></div>
-  <div class="zone-row" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.25);color:#06B6D4">L3.5 Industrial DMZ <span class="zone-detail">24 assets · 1 finding · 6 conduits</span></div>
-  <div class="zone-row" style="background:rgba(20,184,166,0.06);border-color:rgba(20,184,166,0.2);color:#14B8A6">L3 Site Operations <span class="zone-detail">156 assets · 8 findings · 8 conduits</span></div>
-  <div class="zone-row" style="background:rgba(34,197,94,0.06);border-color:rgba(34,197,94,0.2);color:#22C55E">L2 Supervisory <span class="zone-detail">312 assets · 4 findings · 7 conduits</span></div>
-  <div class="zone-row" style="background:rgba(234,179,8,0.06);border-color:rgba(234,179,8,0.2);color:#EAB308">L1 Basic Control <span class="zone-detail">487 assets · 12 findings · 4 conduits</span></div>
-  <div class="zone-row" style="background:rgba(249,115,22,0.06);border-color:rgba(249,115,22,0.2);color:#F97316">L0 Physical Process <span class="zone-detail">1,251 assets · 3 findings · 2 conduits</span></div>
-</div>
-<div>
-  <div class="card">
-    <div class="card-title">Real-time Alerts</div>
-    <div class="alert-item"><div class="alert-dot" style="background:var(--red)"></div><div><div class="alert-time">14:23 UTC</div><div class="alert-title">Unauthorized Modbus Write — PLC-047</div><div class="alert-desc">FC 0x06 from 10.10.8.99 — not in engineering whitelist. Blocked by IDS.</div></div></div>
-    <div class="alert-item"><div class="alert-dot" style="background:var(--red)"></div><div><div class="alert-time">09:15 UTC</div><div class="alert-title">S7comm Auth Bypass Attempt — PLC-001</div><div class="alert-desc">5 failed auth from EWS-001. Account locked. ATT&CK T0812.</div></div></div>
-    <div class="alert-item"><div class="alert-dot" style="background:var(--amber)"></div><div><div class="alert-time">07:41 UTC</div><div class="alert-title">Config Drift — HMI-003 Golden Image Mismatch</div><div class="alert-desc">12 registry changes vs golden image. Unauthorized software.</div></div></div>
-    <div class="alert-item"><div class="alert-dot" style="background:var(--amber)"></div><div><div class="alert-time">04:02 UTC</div><div class="alert-title">Rogue Device on L2 — Baseline Violation</div><div class="alert-desc">Unknown MAC 00:1A:2B:3C:4D:5E on VLAN 120. Not in inventory.</div></div></div>
-    <div class="alert-item"><div class="alert-dot" style="background:var(--cyan)"></div><div><div class="alert-time">02:30 UTC</div><div class="alert-title">JIT Vendor Session — Siemens Support</div><div class="alert-desc">PLC-001 firmware check. Approved by OT-Admin. Session recorded.</div></div></div>
+<section class="view" id="page-access" aria-labelledby="h-access">
+  <div class="wrap">
+    <h1 id="h-access">Access</h1>
+    <p class="intro">A vendor gets in for a stated purpose and a set time, after the plant owner agrees, and the session is recorded.</p>
+    <dl class="figures">
+      <div><dt>Sessions now</dt><dd>8</dd></div>
+      <div><dt>With a second factor</dt><dd class="ok">All</dd></div>
+      <div><dt>Recordings in 30 days</dt><dd>156</dd></div>
+      <div><dt>Default passwords found</dt><dd class="bad">3</dd></div>
+    </dl>
+    <div class="cols">
+      <div class="block">
+        <h2>Open sessions, three of eight</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Open sessions">
+          <table>
+            <thead><tr><th scope="col">Account</th><th scope="col">Role</th><th scope="col">Device</th><th scope="col">Approved by</th><th scope="col">Recorded</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="nw">plc-vendor</th><td>Vendor</td><td class="nw">PLC-001</td><td>Plant owner</td><td class="ok">Yes</td></tr>
+              <tr><th scope="row" class="nw">ot-engineer-2</th><td>Engineer</td><td class="nw">EWS-001</td><td>OT manager</td><td class="ok">Yes</td></tr>
+              <tr><th scope="row" class="nw">rtu-vendor</th><td>Vendor</td><td class="nw">RTU-002</td><td>Power engineer</td><td class="ok">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="block">
+        <h2>Default passwords to replace</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Default passwords">
+          <table>
+            <thead><tr><th scope="col">Device</th><th scope="col">Protocol</th><th scope="col">What was found</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="nw">SW-003</th><td>SNMP</td><td>The community name is still public</td></tr>
+              <tr><th scope="row" class="nw">IOT-012</th><td>MQTT</td><td>The user name is also the password</td></tr>
+              <tr><th scope="row" class="nw">CAM-005</th><td>HTTP</td><td>The password from the manual</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="card">
-    <div class="card-title">Communication Baselines</div>
-    <div class="bl-row"><span>Normal L2→L1 protocols</span><span style="color:var(--green)">Modbus, S7comm, EtherNet/IP ✓</span></div>
-    <div class="bl-row"><span>Unauthorized protocol detected</span><span style="color:var(--red)">SMBv1 on L2 VLAN ✗</span></div>
-    <div class="bl-row"><span>New connections (24h)</span><span style="color:var(--amber)">3 new pairs</span></div>
-    <div class="bl-row"><span>Polling frequency anomaly</span><span style="color:var(--green)">None detected ✓</span></div>
+</section>
+
+<section class="view" id="page-vuln" aria-labelledby="h-vuln">
+  <div class="wrap">
+    <h1 id="h-vuln">Vulnerabilities</h1>
+    <p class="intro">The version of each device against the published advisories. A device that cannot be updated is isolated more tightly and watched more closely.</p>
+    <dl class="figures">
+      <div><dt>Critical</dt><dd class="bad">23</dd></div>
+      <div><dt>High</dt><dd class="warn">67</dd></div>
+      <div><dt>Medium</dt><dd>142</dd></div>
+      <div><dt>Past the end of support</dt><dd>18</dd></div>
+      <div><dt>Devices up to date</dt><dd>89%</dd></div>
+    </dl>
+    <div class="block">
+      <h2>Six of the critical ones</h2>
+      <p class="intro">The CVE numbers and products are real. The number of devices and the state of the work belong to the sample.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Critical vulnerabilities">
+        <table>
+          <thead><tr><th scope="col">CVE</th><th scope="col">Product</th><th scope="col">What it allows</th><th scope="col">Devices</th><th scope="col">Fix</th><th scope="col">Work</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="nw">CVE-2024-3400</th><td>Palo Alto PAN-OS</td><td>Commands on the firewall without a login</td><td>1</td><td>Update</td><td class="warn">Tonight</td></tr>
+            <tr><th scope="row" class="nw">CVE-2021-22681</th><td>Rockwell Logix controllers</td><td>Passing for the engineering software</td><td>7</td><td>Mitigation only</td><td>Isolated</td></tr>
+            <tr><th scope="row" class="nw">CVE-2023-3595</th><td>Rockwell ControlLogix communication modules</td><td>Code on the module, by way of CIP</td><td>4</td><td>Update</td><td>In test</td></tr>
+            <tr><th scope="row" class="nw">CVE-2022-38465</th><td>Siemens S7-1200 and S7-1500</td><td>Reading the key shared by the whole family</td><td>3</td><td>Update</td><td>Next shutdown</td></tr>
+            <tr><th scope="row" class="nw">CVE-2023-28489</th><td>Siemens CP-8031 and CP-8050</td><td>Commands on the unit without a login</td><td>2</td><td>Update</td><td>Next shutdown</td></tr>
+            <tr><th scope="row" class="nw">CVE-2023-6448</th><td>Unitronics Vision</td><td>Entry with the default password</td><td>1</td><td>New password, update</td><td class="ok">Done</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-</div>
-</div>
-</div>
+</section>
 
-<!-- ===== ASSETS ===== -->
-<div class="page" id="page-assets">
-<div class="sec-label">Asset Intelligence — Passive Discovery (SPAN/TAP)</div>
-<div class="metrics" style="grid-template-columns:repeat(5,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">2,461</div><div class="metric-label">Total Assets</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">2,318</div><div class="metric-label">Online</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">67</div><div class="metric-label">Vulnerable</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--purple)">18</div><div class="metric-label">End-of-Life</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">12</div><div class="metric-label">OT Protocols</div></div>
-</div>
-<div class="card">
-  <div class="card-title">Full Asset Inventory</div>
-  <div style="overflow-x:auto"><table>
-    <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Vendor</th><th>FW / OS</th><th>Protocol</th><th>Zone</th><th>IP</th><th>Criticality</th><th>Status</th></tr></thead>
-    <tbody>
-    <tr><td>PLC-001</td><td>Main Process Controller</td><td>PLC</td><td>Siemens S7-1500</td><td>V2.9.7</td><td>S7comm+</td><td>L1</td><td>10.10.1.10</td><td><span class="badge b-crit">CRITICAL</span></td><td><span class="badge b-low">ONLINE</span></td></tr>
-    <tr><td>PLC-002</td><td>Water Treatment PLC</td><td>PLC</td><td>Allen-Bradley CLX</td><td>V33.011</td><td>EtherNet/IP</td><td>L1</td><td>10.10.1.11</td><td><span class="badge b-crit">CRITICAL</span></td><td><span class="badge b-crit">VULN</span></td></tr>
-    <tr><td>SIS-001</td><td>Safety System</td><td>SIS</td><td>Triconex 3008</td><td>V10.6</td><td>TriStation</td><td>L1</td><td>10.10.1.100</td><td><span class="badge b-crit">CRITICAL</span></td><td><span class="badge b-low">ONLINE</span></td></tr>
-    <tr><td>DCS-001</td><td>CENTUM VP</td><td>DCS</td><td>Yokogawa</td><td>R6.09</td><td>OPC UA</td><td>L1</td><td>10.10.1.200</td><td><span class="badge b-crit">CRITICAL</span></td><td><span class="badge b-low">ONLINE</span></td></tr>
-    <tr><td>RTU-001</td><td>Substation RTU</td><td>RTU</td><td>GE D400</td><td>V8.1</td><td>DNP3</td><td>L1</td><td>10.10.2.20</td><td><span class="badge b-high">HIGH</span></td><td><span class="badge b-low">ONLINE</span></td></tr>
-    <tr><td>HMI-001</td><td>Operator Station 1</td><td>HMI</td><td>AVEVA</td><td>2023 R1</td><td>OPC UA</td><td>L2</td><td>10.10.3.30</td><td><span class="badge b-high">HIGH</span></td><td><span class="badge b-high">PATCH</span></td></tr>
-    <tr><td>SRV-001</td><td>SCADA Server</td><td>Server</td><td>AVEVA</td><td>2023.1</td><td>Modbus</td><td>L3</td><td>10.10.4.41</td><td><span class="badge b-crit">CRITICAL</span></td><td><span class="badge b-crit">VULN</span></td></tr>
-    <tr><td>FW-001</td><td>OT Firewall</td><td>Firewall</td><td>Palo Alto PA-3260</td><td>PAN-OS 11.1.2</td><td>—</td><td>DMZ</td><td>10.10.5.1</td><td><span class="badge b-crit">CRITICAL</span></td><td><span class="badge b-low">ONLINE</span></td></tr>
-    <tr><td>IOT-001</td><td>MQTT Broker</td><td>Broker</td><td>Eclipse Mosquitto</td><td>V2.0.18</td><td>MQTT</td><td>L3</td><td>10.10.9.10</td><td><span class="badge b-med">MEDIUM</span></td><td><span class="badge b-med">MONITOR</span></td></tr>
-    </tbody>
-  </table></div>
-</div>
-</div>
-
-<!-- ===== ACCESS ===== -->
-<div class="page" id="page-access">
-<div class="sec-label">Identity, Access & Remote Operations</div>
-<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">8</div><div class="metric-label">Active Sessions</div><div class="metric-sub">JIT enforced</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">100%</div><div class="metric-label">MFA Enforced</div><div class="metric-sub">All remote access</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">3</div><div class="metric-label">Default Creds Found</div><div class="metric-sub">Remediation required</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">156</div><div class="metric-label">Session Recordings</div><div class="metric-sub">Last 30 days</div></div>
-</div>
-<div class="row2">
-<div class="card"><div class="card-title">JIT Remote Access — Active Sessions</div>
-  <table><thead><tr><th>User</th><th>Role</th><th>Target</th><th>Approved By</th><th>MFA</th><th>Rec</th></tr></thead><tbody>
-  <tr><td>siemens-support</td><td>Vendor</td><td>PLC-001</td><td>OT-Admin-1</td><td><span class="badge b-low">YES</span></td><td><span class="badge b-info">REC</span></td></tr>
-  <tr><td>ot-engineer-2</td><td>Engineer</td><td>EWS-001</td><td>OT-Manager</td><td><span class="badge b-low">YES</span></td><td><span class="badge b-info">REC</span></td></tr>
-  <tr><td>vendor-abb</td><td>Vendor</td><td>RTU-002</td><td>Power-Eng</td><td><span class="badge b-low">YES</span></td><td><span class="badge b-info">REC</span></td></tr>
-  </tbody></table>
-</div>
-<div class="card"><div class="card-title">Default Credential Alerts</div>
-  <table><thead><tr><th>Device</th><th>Protocol</th><th>Credential</th><th>Risk</th></tr></thead><tbody>
-  <tr><td>SW-003 (Moxa)</td><td>SNMP</td><td>Community: public</td><td><span class="badge b-crit">CRITICAL</span></td></tr>
-  <tr><td>IOT-012</td><td>MQTT</td><td>admin:admin</td><td><span class="badge b-crit">CRITICAL</span></td></tr>
-  <tr><td>CAM-005</td><td>HTTP</td><td>admin:123456</td><td><span class="badge b-high">HIGH</span></td></tr>
-  </tbody></table>
-</div>
-</div>
-</div>
-
-<!-- ===== VULNERABILITIES ===== -->
-<div class="page" id="page-vuln">
-<div class="sec-label">Vulnerability, Patch & Exposure Management</div>
-<div class="metrics" style="grid-template-columns:repeat(5,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--red)">23</div><div class="metric-label">Critical (9.0+)</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">67</div><div class="metric-label">High (7.0-8.9)</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">142</div><div class="metric-label">Medium (4.0-6.9)</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--purple)">18</div><div class="metric-label">EOL Systems</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">89%</div><div class="metric-label">Patch Current</div></div>
-</div>
-<div class="card"><div class="card-title">ICS-CERT Advisory Correlation</div>
-  <table><thead><tr><th>CVE</th><th>Product</th><th>CVSS</th><th>Assets</th><th>Patch</th><th>Status</th></tr></thead><tbody>
-  <tr><td>CVE-2023-28489</td><td>Siemens S7-1500</td><td><span class="badge b-crit">9.8</span></td><td>3</td><td>V3.0.1</td><td>Scheduled</td></tr>
-  <tr><td>CVE-2022-1159</td><td>Rockwell CompactLogix</td><td><span class="badge b-high">8.6</span></td><td>7</td><td>V34.011</td><td>Testing</td></tr>
-  <tr><td>CVE-2023-34360</td><td>AVEVA SCADA</td><td><span class="badge b-high">8.1</span></td><td>2</td><td>2023.2</td><td>Open</td></tr>
-  <tr><td>CVE-2023-0955</td><td>JCI BMS</td><td><span class="badge b-med">6.5</span></td><td>4</td><td>V4.4</td><td>Compensating</td></tr>
-  <tr><td>CVE-2022-38152</td><td>Moxa EDS-516A</td><td><span class="badge b-high">7.5</span></td><td>8</td><td>V3.11</td><td>Deploying</td></tr>
-  <tr><td>CVE-2023-28366</td><td>Eclipse Mosquitto</td><td><span class="badge b-med">5.3</span></td><td>1</td><td>V2.0.19</td><td>Patched</td></tr>
-  </tbody></table>
-</div>
-</div>
-
-<!-- ===== IOT ===== -->
-<div class="page" id="page-iot">
-<div class="sec-label">IoT Security Controls & Device Lifecycle</div>
-<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">847</div><div class="metric-label">IoT Devices</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">92%</div><div class="metric-label">Secure Config</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">14</div><div class="metric-label">Certs Expiring</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">100%</div><div class="metric-label">Encrypted Transit</div></div>
-</div>
-<div class="card"><div class="card-title">Secure Onboarding Queue</div>
-  <table><thead><tr><th>Device</th><th>Type</th><th>Creds</th><th>Cert</th><th>Config</th><th>Status</th></tr></thead><tbody>
-  <tr><td>TEMP-094</td><td>Temp Sensor</td><td style="color:var(--red)">✗ Default</td><td style="color:var(--red)">✗ None</td><td style="color:var(--red)">✗ Factory</td><td><span class="badge b-crit">BLOCKED</span></td></tr>
-  <tr><td>FLOW-027</td><td>Flow Meter</td><td style="color:var(--green)">✓ Changed</td><td style="color:var(--green)">✓ Issued</td><td style="color:var(--red)">✗ Pending</td><td><span class="badge b-high">IN PROGRESS</span></td></tr>
-  <tr><td>VIB-011</td><td>Vibration</td><td style="color:var(--green)">✓ Changed</td><td style="color:var(--green)">✓ Issued</td><td style="color:var(--green)">✓ Applied</td><td><span class="badge b-low">APPROVED</span></td></tr>
-  </tbody></table>
-</div>
-</div>
-
-<!-- ===== DETECTION ===== -->
-<div class="page" id="page-detect">
-<div class="sec-label">Detection Engineering & MITRE ATT&CK for ICS</div>
-<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">47</div><div class="metric-label">ATT&CK Techniques</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">156</div><div class="metric-label">Alerts (24h)</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">98.2%</div><div class="metric-label">Log Coverage</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">14</div><div class="metric-label">Event Sources</div></div>
-</div>
-<div class="card"><div class="card-title">ATT&CK for ICS — Detection Rules</div>
-  <table><thead><tr><th>Technique</th><th>ID</th><th>Tactic</th><th>Rules</th><th>Last Triggered</th></tr></thead><tbody>
-  <tr><td>Unauthorized Command Message</td><td>T0855</td><td>Impair Process</td><td>3</td><td>14:23 today</td></tr>
-  <tr><td>Program Upload</td><td>T0845</td><td>Lateral Movement</td><td>2</td><td>Yesterday</td></tr>
-  <tr><td>Modify Controller Tasking</td><td>T0821</td><td>Execution</td><td>4</td><td>3 days ago</td></tr>
-  <tr><td>Default Credentials</td><td>T0812</td><td>Initial Access</td><td>3</td><td>09:15 today</td></tr>
-  <tr><td>Exploitation of Remote Services</td><td>T0866</td><td>Initial Access</td><td>5</td><td>5 days ago</td></tr>
-  <tr><td>Denial of Service</td><td>T0814</td><td>Inhibit Response</td><td>2</td><td>7 days ago</td></tr>
-  </tbody></table>
-</div>
-</div>
-
-<!-- ===== INCIDENTS ===== -->
-<div class="page" id="page-incident">
-<div class="sec-label">Incident Response & Recovery</div>
-<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--red)">2</div><div class="metric-label">Open P1</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">5</div><div class="metric-label">Open P2</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">14</div><div class="metric-label">Resolved (30d)</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">4.2h</div><div class="metric-label">Avg Response</div></div>
-</div>
-<div class="row2">
-<div>
-  <div class="card"><div class="card-title">Active Incidents</div>
-    <table><thead><tr><th>ID</th><th>Title</th><th>Sev</th><th>Zone</th><th>Status</th></tr></thead><tbody>
-    <tr><td>INC-089</td><td>Unauthorized Modbus Write</td><td><span class="badge b-crit">P1</span></td><td>L1</td><td>Containment</td></tr>
-    <tr><td>INC-088</td><td>S7comm Brute Force</td><td><span class="badge b-crit">P1</span></td><td>L1</td><td>Investigation</td></tr>
-    <tr><td>INC-087</td><td>Rogue Device on L2</td><td><span class="badge b-high">P2</span></td><td>L2</td><td>Triage</td></tr>
-    </tbody></table>
+<section class="view" id="page-iot" aria-labelledby="h-iot">
+  <div class="wrap">
+    <h1 id="h-iot">IoT devices</h1>
+    <p class="intro">A sensor joins the network after its password is changed, its certificate is issued and its settings are applied. Until then it is kept out.</p>
+    <dl class="figures">
+      <div><dt>Devices</dt><dd>847</dd></div>
+      <div><dt>With approved settings</dt><dd>92%</dd></div>
+      <div><dt>Certificates ending soon</dt><dd class="warn">14</dd></div>
+      <div><dt>Encrypted connections</dt><dd class="ok">All</dd></div>
+    </dl>
+    <div class="block">
+      <h2>Waiting to join</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Devices waiting to join">
+        <table>
+          <thead><tr><th scope="col">Device</th><th scope="col">Kind</th><th scope="col">Password</th><th scope="col">Certificate</th><th scope="col">Settings</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="nw">TEMP-094</th><td>Temperature sensor</td><td class="bad">Default</td><td class="bad">None</td><td class="bad">Factory</td><td class="bad">Kept out</td></tr>
+            <tr><th scope="row" class="nw">FLOW-027</th><td>Flow meter</td><td class="ok">Changed</td><td class="ok">Issued</td><td class="warn">Waiting</td><td class="warn">In progress</td></tr>
+            <tr><th scope="row" class="nw">VIB-011</th><td>Vibration sensor</td><td class="ok">Changed</td><td class="ok">Issued</td><td class="ok">Applied</td><td class="ok">Approved</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-  <div class="card"><div class="card-title">Evidence Locker — INC-089</div>
-    <table><thead><tr><th>Type</th><th>Description</th><th>Chain of Custody</th></tr></thead><tbody>
-    <tr><td>PCAP</td><td>Modbus capture — 10.10.8.99</td><td>SOC-Analyst → Evidence-Srv</td></tr>
-    <tr><td>Logs</td><td>Firewall deny logs L1</td><td>SIEM → Locked storage</td></tr>
-    <tr><td>PLC State</td><td>PLC-047 register dump</td><td>OT-Eng → Evidence-Srv</td></tr>
-    </tbody></table>
+</section>
+
+<section class="view" id="page-detect" aria-labelledby="h-detect">
+  <div class="wrap">
+    <h1 id="h-detect">Detection</h1>
+    <p class="intro">Each rule is tied to a technique in MITRE ATT&amp;CK for ICS, so a gap in the rules is a gap you can name.</p>
+    <dl class="figures">
+      <div><dt>Techniques with a rule</dt><dd>47</dd></div>
+      <div><dt>Sources that send logs</dt><dd>14</dd></div>
+      <div><dt>Alerts in 24 hours</dt><dd>156</dd></div>
+      <div><dt>Devices that send logs</dt><dd>98.2%</dd></div>
+    </dl>
+    <div class="block">
+      <h2>Six techniques</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Techniques and rules">
+        <table>
+          <thead><tr><th scope="col">Technique</th><th scope="col">Number</th><th scope="col">Tactic</th><th scope="col">Rules</th><th scope="col">Last seen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unauthorized Command Message</th><td>T0855</td><td>Impair Process Control</td><td>3</td><td class="bad">Today, 14:23</td></tr>
+            <tr><th scope="row">Default Credentials</th><td>T0812</td><td>Lateral Movement</td><td>3</td><td class="bad">Today, 09:15</td></tr>
+            <tr><th scope="row">Program Upload</th><td>T0845</td><td>Collection</td><td>2</td><td>Yesterday</td></tr>
+            <tr><th scope="row">Modify Controller Tasking</th><td>T0821</td><td>Execution</td><td>4</td><td>3 days ago</td></tr>
+            <tr><th scope="row">Exploitation of Remote Services</th><td>T0866</td><td>Initial Access</td><td>5</td><td>5 days ago</td></tr>
+            <tr><th scope="row">Denial of Service</th><td>T0814</td><td>Inhibit Response Function</td><td>2</td><td>7 days ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-</div>
-<div class="card"><div class="card-title">OT Playbook — Unauthorized PLC Write</div>
-  <div class="play-step"><div class="play-num">1</div><div class="play-text"><strong>Isolate:</strong> Block source IP at zone firewall. Do NOT power cycle PLC. <span style="color:var(--red);font-size:0.65rem">⚠ SAFETY GATE</span></div></div>
-  <div class="play-step"><div class="play-num">2</div><div class="play-text"><strong>Verify:</strong> Compare current PLC program against golden backup. Check logic mods.</div></div>
-  <div class="play-step"><div class="play-num">3</div><div class="play-text"><strong>Preserve:</strong> Capture PCAP, PLC state, logs. Maintain chain of custody.</div></div>
-  <div class="play-step"><div class="play-num">4</div><div class="play-text"><strong>Assess:</strong> Verify physical process safe with operations team. <span style="color:var(--red);font-size:0.65rem">⚠ SAFETY GATE</span></div></div>
-  <div class="play-step"><div class="play-num">5</div><div class="play-text"><strong>Restore:</strong> If compromised, restore from verified backup. Re-enable monitoring.</div></div>
-  <div class="play-step"><div class="play-num">6</div><div class="play-text"><strong>Report:</strong> Notify CISO, plant manager, regulators. Document lessons learned.</div></div>
-</div>
-</div>
-</div>
+</section>
 
-<!-- ===== SEGMENTATION ===== -->
-<div class="page" id="page-segment">
-<div class="sec-label">Segmentation & Zone/Conduit Policy</div>
-<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">12</div><div class="metric-label">Zones</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">34</div><div class="metric-label">Conduits</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">7</div><div class="metric-label">Violations</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">93%</div><div class="metric-label">Policy Match</div></div>
-</div>
-<div class="card"><div class="card-title">Conduit Policy Enforcement</div>
-  <table><thead><tr><th>Conduit</th><th>Source → Dest</th><th>Allowed</th><th>Violations</th><th>Status</th></tr></thead><tbody>
-  <tr><td>C-01</td><td>L3 → L2</td><td>OPC UA :4840, Modbus :502</td><td>0</td><td><span class="badge b-low">OK</span></td></tr>
-  <tr><td>C-02</td><td>L4 → DMZ</td><td>HTTPS :443 only</td><td>0</td><td><span class="badge b-low">OK</span></td></tr>
-  <tr><td>C-03</td><td>DMZ → L3</td><td>OPC UA :4840 (read-only)</td><td>2</td><td><span class="badge b-high">ALERT</span></td></tr>
-  <tr><td>C-05</td><td>L2 → L1</td><td>S7comm :102, EtherNet/IP :44818</td><td>5</td><td><span class="badge b-crit">BREACH</span></td></tr>
-  <tr><td>C-06</td><td>VPN → DMZ</td><td>IPSec (JIT, recorded)</td><td>0</td><td><span class="badge b-low">OK</span></td></tr>
-  </tbody></table>
-</div>
-</div>
+<section class="view" id="page-incident" aria-labelledby="h-incident">
+  <div class="wrap">
+    <h1 id="h-incident">Incidents</h1>
+    <p class="intro">In a plant the first question is whether the process is safe. No step here stops a machine before the operations team has answered it.</p>
+    <dl class="figures">
+      <div><dt>First priority, active</dt><dd class="bad">2</dd></div>
+      <div><dt>Second priority, active</dt><dd class="warn">5</dd></div>
+      <div><dt>Closed in 30 days</dt><dd>14</dd></div>
+      <div><dt>Average time to respond</dt><dd>4.2 hours</dd></div>
+    </dl>
+    <div class="cols">
+      <div class="block">
+        <h2>What to do after an unauthorised write to a controller</h2>
+        <ol class="steps">
+          <li><h3>Isolate the source</h3><p>Block the address at the conduit firewall. Do not switch the controller off.</p></li>
+          <li><h3>Ask about the process</h3><p>The operations team confirms that the plant is safe before anything else is touched.</p></li>
+          <li><h3>Compare the program</h3><p>Set the program in the controller beside the approved copy and look for a change in its logic.</p></li>
+          <li><h3>Keep the evidence</h3><p>Save the traffic, the state of the controller and the logs, and write down who held each file.</p></li>
+          <li><h3>Restore</h3><p>If the logic was changed, load the approved copy at a time the operations team chooses.</p></li>
+          <li><h3>Report</h3><p>Tell the plant manager, the head of security and the regulator, then write down what was learned.</p></li>
+        </ol>
+      </div>
+      <div>
+        <div class="block">
+          <h2>Active now, three of seven</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label="Active incidents">
+            <table>
+              <thead><tr><th scope="col">Number</th><th scope="col">Incident</th><th scope="col">Level</th><th scope="col">Stage</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="nw">INC-089</th><td>Unauthorised Modbus write</td><td>1</td><td class="bad">Containment</td></tr>
+                <tr><th scope="row" class="nw">INC-088</th><td>Repeated logins to a controller</td><td>1</td><td class="bad">Investigation</td></tr>
+                <tr><th scope="row" class="nw">INC-087</th><td>Unknown device</td><td>2</td><td class="warn">Triage</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Evidence for INC-089</h2>
+          <dl class="pairs">
+            <div><dt>Traffic from 10.10.8.99</dt><dd>From the SOC analyst to the evidence server</dd></div>
+            <div><dt>Firewall log of level 1</dt><dd>From the SIEM to locked storage</dd></div>
+            <div><dt>Registers of PLC-047</dt><dd>From the OT engineer to the evidence server</dd></div>
+          </dl>
+        </div>
+        <div class="block">
+          <h2>The first move in five other cases</h2>
+          <dl class="pairs">
+            <div><dt>Ransomware near the plant</dt><dd>Cut the conduit to the office network, then check the DMZ</dd></div>
+            <div><dt>A change in controller logic</dt><dd>Freeze engineering access and compare with the approved copy</dd></div>
+            <div><dt>Unsafe traffic between zones</dt><dd>Check the effect on the process, then block at the conduit</dd></div>
+            <div><dt>A vendor session taken over</dt><dd>End the session and list every change it made</dd></div>
+            <div><dt>An unknown device</dt><dd>Close its switch port and find out what it reached</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- ===== COMPLIANCE ===== -->
-<div class="page" id="page-comply">
-<div class="sec-label">Governance, Compliance & Audit</div>
-<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
-  <div class="metric"><div class="metric-val" style="color:var(--amber)">71.5%</div><div class="metric-label">Overall Score</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--green)">892</div><div class="metric-label">Implemented</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--red)">23</div><div class="metric-label">Critical Gaps</div></div>
-  <div class="metric"><div class="metric-val" style="color:var(--cyan)">1,247</div><div class="metric-label">Total Controls</div></div>
-</div>
-<div class="card"><div class="card-title">Framework Compliance</div>
-  <table><thead><tr><th>Standard</th><th>Version</th><th>Score</th><th>Implemented</th><th>Gaps</th></tr></thead><tbody>
-  <tr><td><strong>ISA/IEC 62443</strong></td><td>2018</td><td><span class="badge b-high">68%</span></td><td>204 / 300</td><td>96</td></tr>
-  <tr><td><strong>NIST SP 800-82</strong></td><td>Rev 3</td><td><span class="badge b-med">75%</span></td><td>188 / 250</td><td>62</td></tr>
-  <tr><td><strong>NERC CIP</strong></td><td>v7</td><td><span class="badge b-low">82%</span></td><td>164 / 200</td><td>36</td></tr>
-  <tr><td><strong>MITRE ATT&CK ICS</strong></td><td>v14</td><td><span class="badge b-low">84%</span></td><td>47 / 56</td><td>9</td></tr>
-  <tr><td><strong>CIS Controls</strong></td><td>v8.1</td><td><span class="badge b-med">74%</span></td><td>133 / 180</td><td>47</td></tr>
-  <tr><td><strong>CISA ICS Baseline</strong></td><td>2024</td><td><span class="badge b-high">65%</span></td><td>156 / 240</td><td>84</td></tr>
-  </tbody></table>
-</div>
-</div>
+<section class="view" id="page-comply" aria-labelledby="h-comply">
+  <div class="wrap">
+    <h1 id="h-comply">Standards</h1>
+    <p class="intro">Where the invented plant stands against six references. The scores show how such a view reads, and say nothing about the standards themselves.</p>
+    <dl class="figures">
+      <div><dt>Overall</dt><dd>71.5%</dd></div>
+      <div><dt>Critical gaps</dt><dd class="bad">23</dd></div>
+      <div><dt>References</dt><dd>6</dd></div>
+    </dl>
+    <div class="block">
+      <h2>The six references</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Standards">
+        <table>
+          <thead><tr><th scope="col">Reference</th><th scope="col">What it asks of this plant</th><th scope="col">Score</th><th scope="col">Gaps</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ISA/IEC 62443</th><td>Zones, conduits and a security level for each zone</td><td>68%</td><td>96</td></tr>
+            <tr><th scope="row">NIST SP 800-82, revision 3</th><td>A security programme and architecture for OT</td><td>75%</td><td>62</td></tr>
+            <tr><th scope="row">NERC CIP</th><td>The rules for large power systems</td><td>82%</td><td>36</td></tr>
+            <tr><th scope="row">MITRE ATT&amp;CK for ICS</th><td>A rule for each technique that applies here</td><td>84%</td><td>9</td></tr>
+            <tr><th scope="row">CIS Controls 8.1</th><td>Basic hygiene on the servers and stations</td><td>74%</td><td>47</td></tr>
+            <tr><th scope="row">CISA guidance for ICS</th><td>No default passwords, and a list of software components</td><td>65%</td><td>84</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
 
-</div><!-- /main -->
-
-<div class="footer">
-  ConduitShield v1.0 — Passive-first cybersecurity for OT, ICS, and IIoT<br>
-  ISA/IEC 62443 · NIST SP 800-82 · NERC CIP · MITRE ATT&CK for ICS · CISA<br>
-  <a href="https://github.com/SiteQ8/ConduitShield">GitHub</a> · <a href="https://github.com/SiteQ8">@SiteQ8</a> — Ali AlEnezi · MIT License
-</div>
-
-</div><!-- /app-shell -->
-
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>ConduitShield is by <a href="https://3li.info">Ali AlEnezi</a>. The plant is invented, and vendor names only describe the kind of device.</p>
+    <p><a href="https://github.com/SiteQ8/ConduitShield/blob/main/LICENSE">MIT licence</a></p>
+  </div>
+</footer>
 <script>
-// ===== LOGIN =====
-var loginScreen = document.getElementById('loginScreen');
-var appShell = document.getElementById('appShell');
-var inputUser = document.getElementById('inputUser');
-var inputPass = document.getElementById('inputPass');
-var loginError = document.getElementById('loginError');
-
-document.getElementById('btnLogin').addEventListener('click', function() {
-  var u = inputUser.value;
-  var p = inputPass.value;
-  if (u === 'admin' && p === 'OT@Secure2025') {
-    loginScreen.classList.add('hidden');
-    appShell.classList.add('visible');
-  } else {
-    loginError.textContent = (u || p) ? 'Invalid credentials. Use demo account.' : 'Enter credentials.';
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  function open(name) {
+    var view = document.getElementById('page-' + name);
+    if (!view) return;
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v === view); });
+    tabs.forEach(function (t) {
+      if (t.dataset.page === name) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
   }
-});
-
-document.getElementById('btnLogout').addEventListener('click', function() {
-  loginScreen.classList.remove('hidden');
-  appShell.classList.remove('visible');
-  inputUser.value = '';
-  inputPass.value = '';
-  loginError.textContent = '';
-});
-
-inputPass.addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('btnLogin').click(); });
-inputUser.addEventListener('keydown', function(e) { if (e.key === 'Enter') inputPass.focus(); });
-
-document.getElementById('fillCred').addEventListener('click', function() { inputUser.value = 'admin'; inputPass.value = 'OT@Secure2025'; });
-document.getElementById('fillCred2').addEventListener('click', function() { inputUser.value = 'admin'; inputPass.value = 'OT@Secure2025'; });
-
-// ===== MODE PILLS =====
-document.querySelectorAll('.mode-pill').forEach(function(pill) {
-  pill.addEventListener('click', function() {
-    document.querySelectorAll('.mode-pill').forEach(function(p) { p.classList.remove('active'); });
-    this.classList.add('active');
+  // the view is in the address, so a view can be linked to and the back button works
+  document.getElementById('views').addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (t) location.hash = t.dataset.page;
   });
-});
-
-// ===== NAV TABS =====
-document.getElementById('navBar').addEventListener('click', function(e) {
-  if (!e.target.dataset.page) return;
-  document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
-  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
-  e.target.classList.add('active');
-  document.getElementById('page-' + e.target.dataset.page).classList.add('active');
-});
+  function follow() { open(location.hash.slice(1) || 'overview'); }
+  window.addEventListener('hashchange', follow);
+  follow();
+})();
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">ConduitShield نموذج مستقل أعده علي العنزي، والمصنع الذي تعرضه الشاشة افتراضي ولا شيء فيها يتصل بمنشأة حقيقية، وأسماء المصنعين للدلالة على نوع الجهاز فقط.</span><span data-l="en" lang="en" dir="ltr">ConduitShield is an independent model by Ali AlEnezi. The plant on this screen is invented and nothing here connects to a real one. Vendor names only describe the kind of device.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#views" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تسع شاشات</span><span data-l="en" lang="en" dir="ltr">Nine views</span></h2><p><span data-l="ar" lang="ar" dir="rtl">رتبت الشاشات على عمل الفريق، فيبدأ بالاكتشاف ثم الحماية ثم الاستجابة.</span><span data-l="en" lang="en" dir="ltr">The views follow the work of the team: discover, then defend, then respond.</span></p></div>
+      <div class="sq-step" data-at="#zones" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المناطق والقنوات</span><span data-l="en" lang="en" dir="ltr">Zones and conduits</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اقرأ المصنع من المكاتب نزولا إلى العملية، ولون الخط بين منطقتين يبين هل خولفت القناة.</span><span data-l="en" lang="en" dir="ltr">Read the plant from the offices down to the process. The colour of the line between two zones shows whether its rule was broken.</span></p></div>
+      <div class="sq-step" data-at="#alerts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التنبيهات</span><span data-l="en" lang="en" dir="ltr">Alerts</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في كل تنبيه ما حدث ومن أين جاء وما فعله جدار الحماية.</span><span data-l="en" lang="en" dir="ltr">Each alert says what happened, where it came from and what was done about it.</span></p></div>
+      <div class="sq-step" data-at="#normal" hidden><h2><span data-l="ar" lang="ar" dir="rtl">النمط المعتاد</span><span data-l="en" lang="en" dir="ltr">What is normal</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في المصنع يكشف الخروج عن المعتاد ما لا تكشفه البصمات.</span><span data-l="en" lang="en" dir="ltr">In a plant, a break from the usual pattern shows what a signature misses.</span></p></div>
+      <div class="sq-step" data-at="[data-page=&quot;incident&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الحوادث</span><span data-l="en" lang="en" dir="ltr">Incidents</span></h2><p><span data-l="ar" lang="ar" dir="rtl">افتح هذه الشاشة لترى الخطوات الست بعد أمر كتابة غير مصرح به.</span><span data-l="en" lang="en" dir="ltr">Open this view for the six steps after an unauthorised write to a controller.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="conduitshield-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
-<!-- 1773103316 -->

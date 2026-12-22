@@ -11,10 +11,7 @@ If you discover a security vulnerability in ConduitShield, please report it resp
 
 ## Scope
 
-This security policy applies to:
-- The ConduitShield GUI dashboard (`docs/index.html`)
-- All scripts and tools in this repository
-- Documentation that may inadvertently expose sensitive patterns
+The console page, `docs/index.html`, and the documents in this repository.
 
 ## Supported Versions
 
@@ -22,6 +19,6 @@ This security policy applies to:
 |---------|-----------|
 | v1.0.x  | Yes       |
 
-## Disclaimer
+## A model only
 
-ConduitShield is a demonstration and reference platform. The demo data uses synthetic ICS/OT information. Never use demo credentials in production environments.
+ConduitShield is a model with invented data. It does not monitor or protect a plant.

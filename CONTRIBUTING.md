@@ -1,31 +1,22 @@
 # Contributing to ConduitShield
 
-## How to Contribute
+The console is one file, `docs/index.html`, with its styles and its sample data inside it.
 
-### Feature Requests
-Open an issue with the `enhancement` label describing:
-- The OT/ICS use case
-- Which standards it maps to (IEC 62443, NIST 800-82, etc.)
-- Expected behavior
+## Report a fault
 
-### Bug Reports
-Open an issue with the `bug` label including:
-- Steps to reproduce
-- Expected vs actual behavior
-- Browser/OS information
+Open an issue with the view it is in, what you saw, what you expected and the browser you use.
 
-### Pull Requests
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/new-detection`)
-3. Follow existing code style and conventions
-4. Test in multiple browsers
-5. Submit PR with clear description
+## Suggest a change
 
-### Areas for Contribution
-- Additional MITRE ATT&CK for ICS detection rules
-- New OT incident playbooks
-- ICS protocol parsing improvements
-- Additional compliance framework mappings
-- Localization (Arabic, other languages)
-- Integration guides (SIEM, SOAR, CMDB)
-- OT-specific threat intelligence feeds
+Say which question the plant team needs answered, and which standard it comes from. These are welcome:
+
+- A technique of ATT&CK for ICS with the traffic that reveals it
+- The steps for another kind of incident in a plant
+- A correction to a protocol, a port, a CVE or the name of a standard
+- An Arabic version of the views
+
+## Send a change
+
+1. Keep the sample plant invented: no real organisation, address or incident.
+2. Check the page on a desk and on a phone.
+3. Send a pull request that says what changed and why.

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- The console opens directly. The sample login is gone, since it guarded nothing and its password was on the page.
+- The three modes now group the nine views. Before, they were buttons that did nothing.
+- The overview draws the plant from level 5 to level 0 with the conduits between its zones.
+- Some CVE numbers were beside the wrong product. The list now has six industrial ones beside the products they belong to.
+- Program Upload (T0845) is under Collection and Default Credentials (T0812) under Lateral Movement, as in ATT&CK for ICS.
+- Each view has its own address, such as `#incident`.
+- The documents say plainly that this is a model, with no collector behind it.
+
 ## [1.0.0] - 2026-03-10
 
 ### Initial Release
