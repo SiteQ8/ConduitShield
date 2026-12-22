@@ -28,9 +28,11 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 .9375rem/1.6 var(--face); }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: var(--bg); color: var(--ink); font: 400 .9375rem/1.6 var(--face); }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+main { flex: 1; }
 ul, ol { padding: 0; list-style: none; }
+p, dd, td { text-wrap: pretty; }
 img { display: block; }
 a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: .28em; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
@@ -113,6 +115,18 @@ th:last-child, td:last-child { padding-inline-end: 0; }
 .foot p { max-width: 80ch; }
 
 @media (max-width: 940px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+/* a table of many columns becomes a list, with the name of the column before each value */
+@media (max-width: 760px) {
+  .scroll { overflow: visible; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tr, tbody th { display: block; }
+  tr { padding-block: 12px; border-top: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  tbody th, td, tbody tr:last-child > * { padding: 2px 0; border: 0; }
+  td { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 12px; }
+  td::before { content: attr(data-l); color: var(--soft); }
+  td, th { white-space: normal; }
+}
 @media (max-width: 640px) {
   .views .wrap { gap: 0; padding-block: 8px; }
   .group { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); width: 100%; gap: 0 12px; align-items: start; }
@@ -120,6 +134,7 @@ th:last-child, td:last-child { padding-inline-end: 0; }
   .tabs { gap: 0 16px; }
   .tab { min-height: 44px; }
   .top .wrap { gap: 0 16px; } .links { gap: 0 16px; }
+  .log p > span { display: block; }
   .zone { grid-template-columns: 4.5rem minmax(0, 1fr); padding-inline: 16px; }
   .zone span { grid-column: 2; }
   .way { padding-inline-start: calc(4.5rem + 32px); }
@@ -201,18 +216,18 @@ th:last-child, td:last-child { padding-inline-end: 0; }
           <h2>Alerts</h2>
           <ul class="log">
             <li><time datetime="14:23">14:23</time><h3>A Modbus write to <span class="nw">PLC-047</span> from an unknown address</h3><p>Function code 6 from 10.10.8.99, which is not an engineering station. The conduit firewall dropped it. <span class="bad">Critical</span></p></li>
+            <li><time datetime="13:50">13:50</time><h3>A vendor session on <span class="nw">PLC-001</span></h3><p>A firmware check, approved by the plant owner and recorded. <span class="ok">Expected</span></p></li>
             <li><time datetime="09:15">09:15</time><h3>Five failed logins to <span class="nw">PLC-001</span> with the default account</h3><p>From EWS-001, ATT&amp;CK T1694.001. The account is locked. <span class="bad">Critical</span></p></li>
             <li><time datetime="07:41">07:41</time><h3>HMI-003 no longer matches its reference image</h3><p>12 registry changes and a program that was not there. <span class="warn">High</span></p></li>
             <li><time datetime="04:02">04:02</time><h3>A device on level 2 that is not in the inventory</h3><p>It appeared on VLAN 120 and speaks to two operator stations. <span class="warn">High</span></p></li>
-            <li><time datetime="02:30">02:30</time><h3>A vendor session on <span class="nw">PLC-001</span></h3><p>A firmware check, approved by the plant owner and recorded. <span class="ok">Expected</span></p></li>
           </ul>
         </div>
         <div class="block" id="normal">
           <h2>What is normal on this network</h2>
           <dl class="pairs">
-            <div><dt>Level 2 to level 1</dt><dd>Modbus, S7comm and EtherNet/IP</dd></div>
+            <div><dt>Level 2 to level 1</dt><dd>S7comm and EtherNet/IP</dd></div>
             <div><dt>Not expected on level 2</dt><dd class="bad">SMBv1, seen today</dd></div>
-            <div><dt>New pairs in 24 hours</dt><dd class="warn">3</dd></div>
+            <div><dt>New pairs of devices in 24 hours</dt><dd class="warn">3</dd></div>
             <div><dt>Polling rate</dt><dd class="ok">Unchanged</dd></div>
           </dl>
         </div>
@@ -289,7 +304,7 @@ th:last-child, td:last-child { padding-inline-end: 0; }
     <dl class="figures">
       <div><dt>Sessions now</dt><dd>8</dd></div>
       <div><dt>With a second factor</dt><dd class="ok">All</dd></div>
-      <div><dt>Recordings in 30 days</dt><dd>156</dd></div>
+      <div><dt>Recordings in 30 days</dt><dd>118</dd></div>
       <div><dt>Default passwords found</dt><dd class="bad">3</dd></div>
     </dl>
     <div class="cols">
@@ -329,10 +344,10 @@ th:last-child, td:last-child { padding-inline-end: 0; }
     <p class="intro">The version of each device against the published advisories. A device that cannot be updated is isolated more tightly and watched more closely.</p>
     <dl class="figures">
       <div><dt>Critical</dt><dd class="bad">23</dd></div>
-      <div><dt>High</dt><dd class="warn">67</dd></div>
-      <div><dt>Medium</dt><dd>142</dd></div>
+      <div><dt>High</dt><dd class="warn">58</dd></div>
+      <div><dt>Medium</dt><dd>131</dd></div>
       <div><dt>Past the end of support</dt><dd>18</dd></div>
-      <div><dt>Devices up to date</dt><dd>89%</dd></div>
+      <div><dt>Devices up to date</dt><dd>91%</dd></div>
     </dl>
     <div class="block">
       <h2>Six of the critical ones</h2>
@@ -361,7 +376,7 @@ th:last-child, td:last-child { padding-inline-end: 0; }
     <dl class="figures">
       <div><dt>Devices</dt><dd>847</dd></div>
       <div><dt>With approved settings</dt><dd>92%</dd></div>
-      <div><dt>Certificates ending soon</dt><dd class="warn">14</dd></div>
+      <div><dt>Certificates ending soon</dt><dd class="warn">11</dd></div>
       <div><dt>Encrypted connections</dt><dd class="ok">All</dd></div>
     </dl>
     <div class="block">
@@ -386,12 +401,13 @@ th:last-child, td:last-child { padding-inline-end: 0; }
     <p class="intro">Each rule is tied to a technique in MITRE ATT&amp;CK for ICS, so a gap in the rules is a gap you can name.</p>
     <dl class="figures">
       <div><dt>Techniques with a rule</dt><dd>47</dd></div>
-      <div><dt>Sources that send logs</dt><dd>14</dd></div>
-      <div><dt>Alerts in 24 hours</dt><dd>156</dd></div>
+      <div><dt>Techniques without one</dt><dd class="warn">9</dd></div>
+      <div><dt>Sources that send logs</dt><dd>16</dd></div>
+      <div><dt>Alerts in 24 hours</dt><dd>164</dd></div>
       <div><dt>Devices that send logs</dt><dd>98.2%</dd></div>
     </dl>
     <div class="block">
-      <h2>Six techniques</h2>
+      <h2>Six of the 47</h2>
       <div class="scroll" tabindex="0" role="region" aria-label="Techniques and rules">
         <table>
           <thead><tr><th scope="col">Technique</th><th scope="col">Number</th><th scope="col">Tactic</th><th scope="col">Rules</th><th scope="col">Last seen</th></tr></thead>
@@ -473,8 +489,8 @@ th:last-child, td:last-child { padding-inline-end: 0; }
     <h1 id="h-comply">Standards</h1>
     <p class="intro">Where the invented plant stands against six references. The scores show how such a view reads, and say nothing about the standards themselves.</p>
     <dl class="figures">
-      <div><dt>Overall</dt><dd>71.5%</dd></div>
-      <div><dt>Critical gaps</dt><dd class="bad">23</dd></div>
+      <div><dt>Average of the six</dt><dd>74.7%</dd></div>
+      <div><dt>Critical gaps</dt><dd class="bad">17</dd></div>
       <div><dt>References</dt><dd>6</dd></div>
     </dl>
     <div class="block">
@@ -487,7 +503,7 @@ th:last-child, td:last-child { padding-inline-end: 0; }
             <tr><th scope="row">NIST SP 800-82, revision 3</th><td>A security programme and architecture for OT</td><td>75%</td><td>62</td></tr>
             <tr><th scope="row">NERC CIP</th><td>The rules for large power systems</td><td>82%</td><td>36</td></tr>
             <tr><th scope="row">MITRE ATT&amp;CK for ICS</th><td>A rule for each technique that applies here</td><td>84%</td><td>9</td></tr>
-            <tr><th scope="row">CIS Controls 8.1</th><td>Basic hygiene on the servers and stations</td><td>74%</td><td>47</td></tr>
+            <tr><th scope="row">CIS Controls 8.1</th><td>Basic hygiene on the servers and stations</td><td>74%</td><td>40</td></tr>
             <tr><th scope="row">CISA guidance for ICS</th><td>No default passwords, and a list of software components</td><td>65%</td><td>84</td></tr>
           </tbody>
         </table>
@@ -522,6 +538,11 @@ th:last-child, td:last-child { padding-inline-end: 0; }
   function follow() { open(location.hash.slice(1) || 'overview'); }
   window.addEventListener('hashchange', follow);
   follow();
+  // on a phone the rows are read as lists, so each cell carries the name of its column
+  document.querySelectorAll('table').forEach(function (t) {
+    var names = Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent; });
+    t.querySelectorAll('tbody tr').forEach(function (r) { Array.prototype.forEach.call(r.children, function (c, i) { c.dataset.l = names[i]; }); });
+  });
 })();
 </script>
 <!-- guide -->
@@ -529,7 +550,7 @@ th:last-child, td:last-child { padding-inline-end: 0; }
   <div class="sq-in">
     <img src="about/mark.svg" width="52" height="52" alt="">
     <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
-    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">ConduitShield نموذج مستقل أعده علي العنزي، والمصنع الذي تعرضه الشاشة افتراضي ولا شيء فيها يتصل بمنشأة حقيقية، وأسماء المصنعين للدلالة على نوع الجهاز فقط.</span><span data-l="en" lang="en" dir="ltr">ConduitShield is an independent model by Ali AlEnezi. The plant on this screen is invented and nothing here connects to a real one. Vendor names only describe the kind of device.</span></p>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">ConduitShield نموذج مستقل أعده علي العنزي، والمصنع الذي تعرضه الشاشة افتراضي ولا شيء فيها يتصل بمنشأة حقيقية، وأسماء المصنعين للدلالة على نوع الجهاز فقط.</span><span data-l="en" lang="en" dir="ltr">ConduitShield is an independent model by Ali AlEnezi. The plant it shows is invented and nothing here connects to a real one. Vendor names only describe the kind of device.</span></p>
     <div class="sq-go">
       <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
       <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
@@ -542,9 +563,9 @@ th:last-child, td:last-child { padding-inline-end: 0; }
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#views" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تسع شاشات</span><span data-l="en" lang="en" dir="ltr">Nine views</span></h2><p><span data-l="ar" lang="ar" dir="rtl">رتبت الشاشات على عمل الفريق، فيبدأ بالاكتشاف ثم الحماية ثم الاستجابة.</span><span data-l="en" lang="en" dir="ltr">The views follow the work of the team: discover, then defend, then respond.</span></p></div>
-      <div class="sq-step" data-at="#zones" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المناطق والقنوات</span><span data-l="en" lang="en" dir="ltr">Zones and conduits</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اقرأ المصنع من المكاتب نزولا إلى العملية، ولون الخط بين منطقتين يبين هل خولفت القناة.</span><span data-l="en" lang="en" dir="ltr">Read the plant from the offices down to the process. The colour of the line between two zones shows whether its rule was broken.</span></p></div>
-      <div class="sq-step" data-at="#alerts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التنبيهات</span><span data-l="en" lang="en" dir="ltr">Alerts</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في كل تنبيه ما حدث ومن أين جاء وما فعله جدار الحماية.</span><span data-l="en" lang="en" dir="ltr">Each alert says what happened, where it came from and what was done about it.</span></p></div>
+      <div class="sq-step" data-at="#views" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تسع شاشات</span><span data-l="en" lang="en" dir="ltr">Nine views</span></h2><p><span data-l="ar" lang="ar" dir="rtl">رتبت الشاشات على عمل الفريق، فيبدأ بالاكتشاف ثم الحماية ثم الاستجابة ثم التقرير.</span><span data-l="en" lang="en" dir="ltr">The views follow the work of the team: discover, defend, respond, then report.</span></p></div>
+      <div class="sq-step" data-at="#zones" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المناطق والقنوات</span><span data-l="en" lang="en" dir="ltr">Zones and conduits</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اقرأ المصنع من المكاتب نزولا إلى العملية، ولون الخط بين منطقتين يبين هل خولفت قاعدة القناة.</span><span data-l="en" lang="en" dir="ltr">Read the plant from the offices down to the process. The colour of the line between two zones shows whether its rule was broken.</span></p></div>
+      <div class="sq-step" data-at="#alerts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التنبيهات</span><span data-l="en" lang="en" dir="ltr">Alerts</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في كل تنبيه ما حدث ومن أين جاء وما اتخذ حياله.</span><span data-l="en" lang="en" dir="ltr">Each alert says what happened, where it came from and what was done about it.</span></p></div>
       <div class="sq-step" data-at="#normal" hidden><h2><span data-l="ar" lang="ar" dir="rtl">النمط المعتاد</span><span data-l="en" lang="en" dir="ltr">What is normal</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في المصنع يكشف الخروج عن المعتاد ما لا تكشفه البصمات.</span><span data-l="en" lang="en" dir="ltr">In a plant, a break from the usual pattern shows what a signature misses.</span></p></div>
       <div class="sq-step" data-at="[data-page=&quot;incident&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الحوادث</span><span data-l="en" lang="en" dir="ltr">Incidents</span></h2><p><span data-l="ar" lang="ar" dir="rtl">افتح هذه الشاشة لترى الخطوات الست بعد أمر كتابة غير مصرح به.</span><span data-l="en" lang="en" dir="ltr">Open this view for the six steps after an unauthorised write to a controller.</span></p></div>
     </div>
