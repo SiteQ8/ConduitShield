@@ -6,7 +6,8 @@
 - The three modes now group the nine views. Before, they were buttons that did nothing.
 - The overview draws the plant from level 5 to level 0 with the conduits between its zones.
 - Some CVE numbers were beside the wrong product. The list now has six industrial ones beside the products they belong to.
-- Program Upload (T0845) is under Collection and Default Credentials (T0812) under Lateral Movement, as in ATT&CK for ICS.
+- The techniques carry the names, numbers and tactics of ATT&CK for ICS version 20, where Default Credentials is T1694.001 and a command nobody allowed is T1692.001.
+- The versions in the inventory are versions their makers released.
 - Each view has its own address, such as `#incident`.
 - The documents say plainly that this is a model, with no collector behind it.
 

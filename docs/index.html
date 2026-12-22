@@ -201,7 +201,7 @@ th:last-child, td:last-child { padding-inline-end: 0; }
           <h2>Alerts</h2>
           <ul class="log">
             <li><time datetime="14:23">14:23</time><h3>A Modbus write to <span class="nw">PLC-047</span> from an unknown address</h3><p>Function code 6 from 10.10.8.99, which is not an engineering station. The conduit firewall dropped it. <span class="bad">Critical</span></p></li>
-            <li><time datetime="09:15">09:15</time><h3>Five failed logins to <span class="nw">PLC-001</span> with the default account</h3><p>From EWS-001, ATT&amp;CK T0812. The account is locked. <span class="bad">Critical</span></p></li>
+            <li><time datetime="09:15">09:15</time><h3>Five failed logins to <span class="nw">PLC-001</span> with the default account</h3><p>From EWS-001, ATT&amp;CK T1694.001. The account is locked. <span class="bad">Critical</span></p></li>
             <li><time datetime="07:41">07:41</time><h3>HMI-003 no longer matches its reference image</h3><p>12 registry changes and a program that was not there. <span class="warn">High</span></p></li>
             <li><time datetime="04:02">04:02</time><h3>A device on level 2 that is not in the inventory</h3><p>It appeared on VLAN 120 and speaks to two operator stations. <span class="warn">High</span></p></li>
             <li><time datetime="02:30">02:30</time><h3>A vendor session on <span class="nw">PLC-001</span></h3><p>A firmware check, approved by the plant owner and recorded. <span class="ok">Expected</span></p></li>
@@ -240,13 +240,13 @@ th:last-child, td:last-child { padding-inline-end: 0; }
           <tbody>
             <tr><th scope="row" class="nw">PLC-001</th><td>Main process controller</td><td>Siemens S7-1500</td><td>V2.9.7</td><td>S7comm-plus</td><td>1</td><td>10.10.1.10</td><td class="ok">Good</td></tr>
             <tr><th scope="row" class="nw">PLC-002</th><td>Water treatment controller</td><td>Allen-Bradley ControlLogix</td><td>V33.011</td><td>EtherNet/IP</td><td>1</td><td>10.10.1.11</td><td class="bad">Vulnerable</td></tr>
-            <tr><th scope="row" class="nw">SIS-001</th><td>Safety system</td><td>Triconex 3008</td><td>V10.6</td><td>TriStation</td><td>1</td><td>10.10.1.100</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">SIS-001</th><td>Safety system</td><td>Triconex Tricon CX</td><td>V11.4</td><td>TriStation</td><td>1</td><td>10.10.1.100</td><td class="ok">Good</td></tr>
             <tr><th scope="row" class="nw">DCS-001</th><td>Distributed control system</td><td>Yokogawa CENTUM VP</td><td>R6.09</td><td>OPC UA</td><td>1</td><td>10.10.1.200</td><td class="ok">Good</td></tr>
-            <tr><th scope="row" class="nw">RTU-001</th><td>Substation RTU</td><td>GE D400</td><td>V8.1</td><td>DNP3</td><td>1</td><td>10.10.2.20</td><td class="ok">Good</td></tr>
-            <tr><th scope="row" class="nw">HMI-001</th><td>Operator station</td><td>AVEVA</td><td>2023 R1</td><td>OPC UA</td><td>2</td><td>10.10.3.30</td><td class="warn">Update waiting</td></tr>
-            <tr><th scope="row" class="nw">SRV-001</th><td>SCADA server</td><td>AVEVA</td><td>2023.1</td><td>Modbus</td><td>3</td><td>10.10.4.41</td><td class="warn">Update waiting</td></tr>
+            <tr><th scope="row" class="nw">RTU-001</th><td>Substation RTU</td><td>GE D400</td><td>V5.30</td><td>DNP3</td><td>1</td><td>10.10.2.20</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">HMI-001</th><td>Operator station</td><td>AVEVA InTouch HMI</td><td>2023 R2</td><td>OPC UA</td><td>2</td><td>10.10.3.30</td><td class="warn">Update waiting</td></tr>
+            <tr><th scope="row" class="nw">SRV-001</th><td>SCADA server</td><td>AVEVA Plant SCADA</td><td>2023 R2</td><td>Modbus</td><td>3</td><td>10.10.4.41</td><td class="warn">Update waiting</td></tr>
             <tr><th scope="row" class="nw">FW-001</th><td>Firewall of the DMZ</td><td>Palo Alto PA-3260</td><td>PAN-OS 11.1.2</td><td>All conduits</td><td>3.5</td><td>10.10.5.1</td><td class="bad">Vulnerable</td></tr>
-            <tr><th scope="row" class="nw">IOT-001</th><td>Broker for the sensors</td><td>Eclipse Mosquitto</td><td>2.0.18</td><td>MQTT</td><td>3</td><td>10.10.9.10</td><td class="ok">Good</td></tr>
+            <tr><th scope="row" class="nw">IOT-001</th><td>Broker for the sensors</td><td>Eclipse Mosquitto</td><td>2.1.4</td><td>MQTT</td><td>3</td><td>10.10.9.10</td><td class="ok">Good</td></tr>
           </tbody>
         </table>
       </div>
@@ -396,8 +396,8 @@ th:last-child, td:last-child { padding-inline-end: 0; }
         <table>
           <thead><tr><th scope="col">Technique</th><th scope="col">Number</th><th scope="col">Tactic</th><th scope="col">Rules</th><th scope="col">Last seen</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unauthorized Command Message</th><td>T0855</td><td>Impair Process Control</td><td>3</td><td class="bad">Today, 14:23</td></tr>
-            <tr><th scope="row">Default Credentials</th><td>T0812</td><td>Lateral Movement</td><td>3</td><td class="bad">Today, 09:15</td></tr>
+            <tr><th scope="row">Unauthorized Message: Command Message</th><td>T1692.001</td><td>Impair Process Control</td><td>3</td><td class="bad">Today, 14:23</td></tr>
+            <tr><th scope="row">Insecure Credentials: Default Credentials</th><td>T1694.001</td><td>Lateral Movement</td><td>3</td><td class="bad">Today, 09:15</td></tr>
             <tr><th scope="row">Program Upload</th><td>T0845</td><td>Collection</td><td>2</td><td>Yesterday</td></tr>
             <tr><th scope="row">Modify Controller Tasking</th><td>T0821</td><td>Execution</td><td>4</td><td>3 days ago</td></tr>
             <tr><th scope="row">Exploitation of Remote Services</th><td>T0866</td><td>Initial Access</td><td>5</td><td>5 days ago</td></tr>

@@ -78,7 +78,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 ## What is real in it
 
-The CVE numbers and the products they belong to, the technique numbers of ATT&CK and the names of the standards are real. The plant, its devices, its scores and its incidents are invented, and vendor names only describe the kind of device.
+The CVE numbers and the products they belong to, the technique numbers of ATT&CK for ICS (version 20) and the names of the standards are real. The plant, its devices, its scores and its incidents are invented, and vendor names only describe the kind of device.
 
 <!-- about -->
 ## The author and the book
@@ -87,7 +87,7 @@ The CVE numbers and the products they belong to, the technique numbers of ATT&CK
 
 ConduitShield is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When IEC 62443 or the OT controls of a Gulf state change, the screen is revised first, and the drawing of zones and conduits in the book is checked against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The plant in Figure 14.1, from which readers draw zones and conduits, is compared with this screen whenever IEC 62443 or the OT controls of a Gulf state change. It adds:
 
 - A vendor’s remote session, with who approved it and whether it was recorded (chapter 11, Security Architecture in Practice)
 - A plant drawn by its zones and conduits, with what each conduit allows and what broke the rule (chapter 14, Critical Infrastructure and Operational Technology)
@@ -109,9 +109,9 @@ The [About page](https://siteq8.github.io/ConduitShield/about/) shows where each
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-إذا تغير معيار IEC 62443 أو ضوابط الأنظمة التشغيلية في إحدى دول الخليج العربي عدلت الشاشة أولا، ثم راجعنا عليها رسم المناطق والقنوات في الكتاب.
+يقابل رسم مستويات المصنع ومناطقه في الكتاب بهذه الشاشة كلما تغير معيار IEC 62443 أو ضوابط الأنظمة التشغيلية في إحدى دول الخليج العربي.
 
-- جلسة مورد من بعد، ومن وافق عليها وهل سجلت (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
+- جلسة مورد يتصل عن بعد، ومن وافق عليها وهل سجلت (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
 - مصنع مرسوم بمناطقه وقنواته، ومع كل قناة ما يسمح بمروره وما خالفه (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
 - خطوات التعامل مع أمر كتابة غير مصرح به إلى وحدة تحكم، وأولها سلامة العملية (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
 
