@@ -1,23 +1,20 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="ConduitShield">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> ConduitShield
 
-# ConduitShield
+<!-- film -->
+![Ten seconds of ConduitShield: conduit C-05 with its five violations and the alert of 14:23 about a write from an unknown address, then the rule of the conduit, the technique in ATT&CK and the six steps that follow](docs/about/flow.gif)
 
-A model of a security console for an industrial network: nine views of an invented plant, built on the zones and conduits of IEC 62443. Use it to study how such a console should read, to teach with, or to show a supplier what you expect from one.
+A model of the console that watches the security of a plant. Follow one write from an unknown address to the rule that stopped it and the six steps after it.
 
-[![The overview: the plant drawn from level 5 down to level 0, with the conduits between its zones, the alerts of the day and the usual pattern of traffic](docs/screenshots/overview.webp)](https://siteq8.github.io/ConduitShield/)
+**[Open it](https://siteq8.github.io/ConduitShield/)** | [How it works](https://siteq8.github.io/ConduitShield/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
+
+Nine views of an invented plant, built on the zones and conduits of IEC 62443. Use it to study how such a console should read, to teach with, or to show a supplier what you expect from one.
 
 Nothing here is connected to a plant. There is no collector and no database behind the page, and every figure on it is a sample.
 
-## Open it
+## Keep a copy
 
-The console is at [siteq8.github.io/ConduitShield](https://siteq8.github.io/ConduitShield/). It is one page, so a copy on your machine works as well:
+The console is one page, so a copy on your machine works as well:
 
 ```bash
 git clone https://github.com/SiteQ8/ConduitShield.git
@@ -38,8 +35,6 @@ python3 -m http.server 8000      # then open http://localhost:8000
 | Detection | Which techniques in ATT&CK for ICS have a rule, and which have none | `#detect` |
 | Incidents | What to do next, and who holds the evidence | `#incident` |
 | Standards | Where the plant stands against six references | `#comply` |
-
-![The incidents view: six steps after an unauthorised write to a controller, the active incidents and the evidence](docs/screenshots/incidents.webp)
 
 ## The rules behind it
 
@@ -81,41 +76,31 @@ python3 -m http.server 8000      # then open http://localhost:8000
 The CVE numbers and the products they belong to, the technique numbers of ATT&CK for ICS (version 20) and the names of the standards are real. The plant, its devices, its scores and its incidents are invented, and vendor names only describe the kind of device.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-ConduitShield is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The zones and conduits of a plant are in the chapter on operational technology of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), and the six steps are in the one on security operations. When IEC 62443 changes, I check the figure in the book against this console.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The plant in Figure 14.1, from which readers draw zones and conduits, is compared with this screen whenever IEC 62443 or the OT controls of a Gulf state change. It adds:
-
-- A vendor’s remote session, with who approved it and whether it was recorded (chapter 11, Security Architecture in Practice)
-- A plant drawn by its zones and conduits, with what each conduit allows and what broke the rule (chapter 14, Critical Infrastructure and Operational Technology)
-- The steps after an unauthorised write to a controller, in which the safety of the process comes first (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://siteq8.github.io/ConduitShield/about/) shows where each of these lands in the book.
+ConduitShield is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+نموذج لشاشة تراقب أمن مصنع، تتبع فيه أمر كتابة من عنوان مجهول حتى القاعدة التي أوقفته والخطوات الست بعده.
 
-&rlm;ConduitShield نموذج لشاشة تراقب أمن مصنع افتراضي، بنيت على المناطق والقنوات في معيار IEC 62443، وهو لمن يدرس أمن الأنظمة الصناعية أو يكتب متطلبات شاشة مثلها.
+**[افتحها](https://siteq8.github.io/ConduitShield/)** | [شرحها](https://siteq8.github.io/ConduitShield/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+مناطق المصنع وقنواته في فصل أمن الأنظمة الصناعية من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، والخطوات الست في فصل الاستجابة للحوادث، وإذا تغير معيار IEC 62443 راجعت رسم الكتاب على هذه الشاشة.
 
-يقابل رسم مستويات المصنع ومناطقه في الكتاب بهذه الشاشة كلما تغير معيار IEC 62443 أو ضوابط الأنظمة التشغيلية في إحدى دول الخليج العربي.
-
-- جلسة مورد يتصل عن بعد، ومن وافق عليها وهل سجلت (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
-- مصنع مرسوم بمناطقه وقنواته، ومع كل قناة ما يسمح بمروره وما خالفه (الفصل 12، أمن الأنظمة الصناعية وإنترنت الأشياء)
-- خطوات التعامل مع أمر كتابة غير مصرح به إلى وحدة تحكم، وأولها سلامة العملية (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://siteq8.github.io/ConduitShield/about/ar/) موضع كل إضافة من فصول الكتاب.
+&rlm;ConduitShield من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

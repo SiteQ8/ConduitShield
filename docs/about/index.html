@@ -1,82 +1,48 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About ConduitShield</title>
-<meta name="description" content="ConduitShield is a model of a console that watches the security of an invented plant, built on the zones and conduits of IEC 62443. It is for those who study industrial security or write the requirements for such a console.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ConduitShield | A console that watches the conduits of a plant</title>
+<meta name="description" content="A model of the console that watches the security of a plant. Follow one write from an unknown address to the rule that stopped it and the six steps after it.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/ConduitShield/about/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/ConduitShield/about/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/ConduitShield/about/ar/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/ConduitShield/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About ConduitShield">
-<meta property="og:description" content="ConduitShield is a model of a console that watches the security of an invented plant, built on the zones and conduits of IEC 62443. It is for those who study industrial security or write the requirements for such a console.">
+<meta property="og:title" content="ConduitShield | A console that watches the conduits of a plant">
+<meta property="og:description" content="A model of the console that watches the security of a plant. Follow one write from an unknown address to the rule that stopped it and the six steps after it.">
 <meta property="og:url" content="https://siteq8.github.io/ConduitShield/about/">
-<meta property="og:image" content="https://siteq8.github.io/ConduitShield/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/ConduitShield/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a3540">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="copy.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>ConduitShield</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1 class="long">About <span class="name">ConduitShield</span></h1>
-        <p class="lead">ConduitShield is a model of a console that watches the security of an invented plant, built on the zones and conduits of IEC 62443. It is for those who study industrial security or write the requirements for such a console.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>The plant in Figure 14.1, from which readers draw zones and conduits, is compared with this screen whenever IEC 62443 or the OT controls of a Gulf state change.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>A vendor’s remote session, with who approved it and whether it was recorded</li><li>A plant drawn by its zones and conduits, with what each conduit allows and what broke the rule</li><li>The steps after an unauthorised write to a controller, in which the safety of the process comes first</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.83C48 3.83 52 10.5 100 10.5"/><path d="M0 11.50C48 11.50 52 13.5 100 13.5"/><path d="M0 19.17C48 19.17 52 18.5 100 18.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li class="on"><span class="n">11</span> <span class="t">Security Architecture in Practice</span><ul class="own"><li>A vendor’s remote session, with who approved it and whether it was recorded</li></ul></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li class="on"><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span><ul class="own"><li>A plant drawn by its zones and conduits, with what each conduit allows and what broke the rule</li></ul></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>The steps after an unauthorised write to a controller, in which the safety of the process comes first</li></ul></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-console">
+<a class="skip" href="#day">Skip to how it works</a>
+<header class="bar long"><div class="wrap"><a class="who" href="https://github.3li.info/"><span class="by">Tools by&nbsp;</span>Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/ConduitShield">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" href="../">Open the console</a></nav></div></header>
+<main>
+<section class="hero"><div><h1 dir="ltr">ConduitShield</h1><p class="ask">A model of the console that watches the security of a plant, for people who study such screens or have to specify one. Follow one write from an unknown address to the rule that stopped it and the six steps after it.</p></div>
+<figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1600" height="1056" loop muted playsinline preload="metadata" aria-label="Ten seconds of ConduitShield: conduit C-05 with its five violations and the alert of 14:23 about a write from an unknown address, then the rule of the conduit, the technique in ATT&amp;CK and the six steps that follow"></video><button type="button" hidden></button><figcaption>An invented plant. Its screen has no colour except where a rule was broken, so the eye goes to conduit <span class="nw">C-05</span>, then to the alert of 14:23, and ends at what to do.</figcaption></figure>
+<ul class="key"><li class="b">Look here first</li><li class="w">Then here</li><li>No mark: as it should be</li></ul></section>
+<section class="s" id="day"><div class="wrap halves"><h2>Four events came before the write of 14:23</h2><div><p>IEC 62443 divides a plant into zones that are joined only by conduits. The rule of a conduit names what may pass. Everything else is a violation, even when the firewall lets it through.</p><p>These are the levels of the plant, from the offices down to the process, with what happened on each one today at its hour.</p></div></div>
+<ol class="plant"><li class="hrs" aria-hidden="true"><div class="wrap"><span></span><div class="day"><span class="x49157a">00:00</span><span class="xeef322">04:00</span><span class="x4be096">08:00</span><span class="x489608">12:00</span><span class="xd5e2c2">16:00</span><span class="xf47406">20:00</span></div></div></li><li class="lv it l5"><div class="wrap"><p class="n"><span>Level 5</span> <b>Enterprise</b><small>142 assets</small></p><div class="day"></div></div></li><li class="cd"><div class="wrap"><p class="c"></p><div class="day"><p class="r">No conduit goes further down than level 4</p></div></div></li><li class="lv it l4"><div class="wrap"><p class="n"><span>Level 4</span> <b>Site business</b><small>89 assets</small></p><div class="day"></div></div></li><li class="cd"><div class="wrap"><p class="c"><span class="nw">C-02</span></p><div class="day"><p class="r">HTTPS on 443</p></div></div></li><li class="lv dmz l35"><div class="wrap"><p class="n"><span>Level 3.5</span> <b>Industrial DMZ</b><small>24 assets</small></p><div class="day"></div></div></li><li class="cd"><div class="wrap"><p class="c"><span class="nw">C-03</span></p><div class="day"><p class="r">OPC UA on 4840, for reading only. <b>Two violations today</b></p></div></div></li><li class="lv ot l3"><div class="wrap"><p class="n"><span>Level 3</span> <b>Site operations</b><small>156 assets</small></p><div class="day"></div></div></li><li class="cd"><div class="wrap"><p class="c"><span class="nw">C-01</span></p><div class="day"><p class="r">OPC UA on 4840, Modbus on 502</p></div></div></li><li class="lv ot busy l2"><div class="wrap"><p class="n"><span>Level 2</span> <b>Supervision</b><small>312 assets</small></p><div class="day"><p class="ev xad1575 x26df23"><time>04:02</time>A device that is not in the inventory</p><p class="ev x130f53 xcd2b20"><time>07:41</time>Operator station <span class="nw">HMI-003</span> no longer matches its reference image</p><p class="ev x13f9c1 hit"><time>14:23</time>A write from 10.10.8.99 to <span class="nw">PLC-047</span></p></div></div></li><li class="cd c5"><div class="wrap"><p class="c"><span class="nw">C-05</span></p><div class="day"><p class="r">S7comm on 102, EtherNet/IP on 44818. <b>Five violations today</b></p><p class="ev stop x13f9c1">Dropped by the firewall. Modbus is not in the rule</p></div></div></li><li class="lv ot l1"><div class="wrap"><p class="n"><span>Level 1</span> <b>Controllers</b><small>487 assets</small></p><div class="day"><p class="ev x7e29dc xa2885d"><time>09:15</time>Five failed logins to <span class="nw">PLC-001</span></p><p class="ev x93d603 calm"><time>13:50</time>A vendor on <span class="nw">PLC-001</span>, in a recorded session that was expected</p></div></div></li><li class="cd"><div class="wrap"><p class="c"></p><div class="day"><p class="r">Wired signals, not a network</p></div></div></li><li class="lv ot l0"><div class="wrap"><p class="n"><span>Level 0</span> <b>The process</b><small>1,251 assets</small></p><div class="day"></div></div></li></ol>
+<div class="wrap after"><p>One of the four was expected: a vendor checking the firmware, with the approval of the plant owner. The other three come closer to the controllers hour by hour. The console puts them in order. Whether one person is behind them is for the analyst to find out.</p></div></section>
+<section class="s wrap"><h2>Modbus passes one conduit and is refused at the next</h2><p>Between operations and supervision it is everyday traffic. One conduit further down it is a violation, so each conduit has a rule of its own. Every empty cell in this table is a violation, and the write of 14:23 landed in one of them.</p><div class="scroll"><table class="tab rules stack"><thead><tr><th scope="col">Five of the 34 conduits</th><th scope="col">HTTPS<small>443</small></th><th scope="col">IPsec</th><th scope="col">OPC UA<small>4840</small></th><th scope="col">Modbus<small>502</small></th><th scope="col">S7comm<small>102</small></th><th scope="col">EtherNet/<wbr>IP<small>44818</small></th><th scope="col">Violations today</th></tr></thead><tbody><tr><th scope="row"><span class="nw">C-06</span> <small>Remote access gateway to DMZ</small></th><td></td><td class="yes" data-h="IPsec">approved sessions</td><td></td><td></td><td></td><td></td><td data-h="Violations today">none</td></tr><tr><th scope="row"><span class="nw">C-02</span> <small>Site business to DMZ</small></th><td class="yes" data-h="HTTPS">passes</td><td></td><td></td><td></td><td></td><td></td><td data-h="Violations today">none</td></tr><tr><th scope="row"><span class="nw">C-03</span> <small>DMZ to operations</small></th><td></td><td></td><td class="yes" data-h="OPC UA">read only</td><td></td><td></td><td></td><td data-h="Violations today"><b>2</b></td></tr><tr><th scope="row"><span class="nw">C-01</span> <small>Operations to supervision</small></th><td></td><td></td><td class="yes" data-h="OPC UA">passes</td><td class="yes" data-h="Modbus">passes</td><td></td><td></td><td data-h="Violations today">none</td></tr><tr><th scope="row"><span class="nw">C-05</span> <small>Supervision to controllers</small></th><td></td><td></td><td></td><td class="hit" data-h="Modbus">refused at 14:23</td><td class="yes" data-h="S7comm">passes</td><td class="yes" data-h="EtherNet/IP">passes</td><td data-h="Violations today"><b>5</b></td></tr></tbody></table></div></section>
+<section class="s wrap"><h2>Nobody touches the controller before operations has answered</h2><div class="six"><ol class="bef"><li><i>1</i><b>Isolate the source</b><span>Block the address at the conduit firewall. Leave the controller on.</span></li><li><i>2</i><b>Ask about the process</b><span>In a plant the first question is whether the process is safe.</span></li></ol><p class="gate">Operations confirms that the plant is safe</p><ol start="3"><li><i>3</i><b>Compare the program</b><span>Put the one in the controller beside the approved copy.</span></li><li><i>4</i><b>Keep the evidence</b><span>The traffic, the logs, the state of the controller, and who held each file.</span></li><li><i>5</i><b>Restore</b><span>If the logic was changed, load the approved copy at a time operations chooses.</span></li><li><i>6</i><b>Report</b><span>To the plant manager, the head of security and the regulator. Then write down what you learned.</span></li></ol></div></section>
+<section class="s wrap two"><h2>The same write on three more views</h2><div class="scroll"><table class="tab stack"><thead><tr><th scope="col">View</th><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody><tr><th scope="row"><a href="../#segment">Conduits</a></th><td data-h="Question">Which rule was broken?</td><td data-h="Answer">The one of <span class="nw">C-05</span>, which has five of the seven violations in the plant</td></tr><tr><th scope="row"><a href="../#detect">Detection</a></th><td data-h="Question">What is this called?</td><td data-h="Answer">T1692.001 in ATT&amp;CK for ICS, with three rules that catch it</td></tr><tr><th scope="row"><a href="../#incident">Incidents</a></th><td data-h="Question">Who has it now?</td><td data-h="Answer"><span class="nw">INC-089</span> is being contained. The view says who handed over each piece of evidence and where it went</td></tr></tbody></table></div></section>
+<section class="s wrap two"><h2>Open it, or keep a copy</h2><div><p>It is one page in your browser with nine views. The others say which devices there are and which version they run, who is connected from outside and who agreed to it, which weaknesses apply and what is being done, which sensors wait to be let in, and where the plant stands against six references.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">git clone https://github.com/<wbr>SiteQ8/<wbr>ConduitShield.git
+cd ConduitShield/docs
+python3 -m http.server 8000</pre><button type="button" hidden>Copy</button></div><p>Use it to study, to teach, or to show a supplier what you expect from a console.</p></div></section>
+<section class="s wrap two"><h2>What it is not</h2><ul class="limits"><li>It is connected to no plant. There is no collector behind it, and no database.</li><li>The plant, its figures and its incidents are invented. The CVE numbers, the technique numbers and the names of the standards are real.</li><li>The names of vendors only describe the kind of device.</li></ul></section>
+<section class="s wrap two"><h2>In my textbook</h2><p>The zones and conduits of a plant are in the chapter on operational technology of my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, and the six steps are in the one on security operations. When IEC 62443 changes, I check the figure in the book against this console.</p></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>ConduitShield is an independent model by Ali AlEnezi. The plant it shows is invented and nothing here connects to a real one. Vendor names only describe the kind of device.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/ConduitShield">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>ConduitShield is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait. It represents no plant and no maker of devices.</p></div><ul><li><a href="https://github.com/SiteQ8/ConduitShield">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

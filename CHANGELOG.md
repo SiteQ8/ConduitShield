@@ -12,6 +12,8 @@
 - On a phone each row of a table is a short list, so no column is cut.
 - The sample figures agree with each other. The average on the Standards view is the average of its six scores, and the traffic called usual is the traffic the conduit allows.
 - The documents say plainly that this is a model, with no collector behind it.
+- The console is white and grey, with one colour that marks what broke a rule or waits for somebody. The line of a conduit grows with its violations. The fonts are served from the site.
+- A page that explains it, in Arabic and English, with ten seconds of the console in use. It draws one day of the plant by level and hour, and sets what five conduits let through in one table.
 
 ## 1.0.0, 2026-03-10
 
